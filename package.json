@@ -1,0 +1,30 @@
+{
+  "name": "opproxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Customer and operator panel for an Evomi-backed proxy reseller",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "install:all": "cd backend && pnpm install --frozen-lockfile && cd ../frontend && pnpm install --frozen-lockfile",
+    "dev:backend": "cd backend && pnpm run dev",
+    "dev:frontend": "cd frontend && pnpm run dev",
+    "build": "pnpm run build:backend && pnpm run build:frontend",
+    "build:backend": "cd backend && pnpm run build",
+    "build:frontend": "cd frontend && pnpm run build",
+    "migrate": "cd backend && pnpm run migrate",
+    "start:backend": "cd backend && pnpm run start",
+    "start:frontend": "cd frontend && pnpm run start",
+    "admin:hash": "cd backend && pnpm run admin:hash",
+    "admin:bootstrap": "cd backend && pnpm run admin:bootstrap",
+    "test": "pnpm run test:backend && pnpm run test:frontend",
+    "test:backend": "cd backend && pnpm run test",
+    "test:frontend": "cd frontend && pnpm run test",
+    "test:db": "cd backend && pnpm run test:db",
+    "test:db:url": "cd backend && pnpm run test:db:url",
+    "check": "cd backend && pnpm run typecheck && cd ../frontend && pnpm run typecheck && pnpm run lint",
+    "evomi:check": "cd backend && pnpm run evomi:check"
+  }
+}
