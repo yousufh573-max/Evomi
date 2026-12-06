@@ -1,0 +1,40 @@
+{
+  "name": "opproxy-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "node --watch-path=src src/index.ts",
+    "build": "pnpm run clean && prisma generate && tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "start": "node dist/index.js",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "admin:hash": "node src/scripts/hash-admin-password.ts",
+    "admin:bootstrap": "node dist/scripts/bootstrap-admin.js",
+    "admin:reset-password": "node dist/scripts/reset-admin-password.js",
+    "test": "node --import ./test/setup.ts --test --experimental-test-isolation=none --test-concurrency=1 test/*.test.ts",
+    "test:coverage": "node --import ./test/setup.ts --test --experimental-test-isolation=none --test-concurrency=1 --experimental-test-coverage --test-coverage-include=src/**/*.ts --test-coverage-exclude=src/scripts/**/*.ts test/*.test.ts",
+    "test:db": "node test/db/run-local.ts",
+    "test:db:url": "node --import ./test/db/setup.ts --test --experimental-test-isolation=none --test-concurrency=1 test/db/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "evomi:check": "node src/scripts/evomi-check.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "bcryptjs": "^3.0.2",
+    "cookie": "^1.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.16.2",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "typescript": "^5.9.2"
+  }
+}

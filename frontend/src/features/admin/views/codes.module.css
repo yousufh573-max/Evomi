@@ -1,0 +1,226 @@
+/* Recharge codes: generate and batch removal side by side, then the investigation table. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--op-s-5);
+}
+
+.newHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--op-s-1) var(--op-s-3);
+}
+
+.newCodes {
+  min-height: 0;
+  font-size: var(--op-t-sm);
+  line-height: 1.6;
+  white-space: pre;
+  overflow-x: auto;
+  resize: vertical;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-s-2) var(--op-s-4);
+  padding: var(--op-s-3) var(--op-s-4);
+  border-bottom: 1px solid var(--op-line);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--op-s-2);
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+}
+
+.filter select {
+  width: auto;
+  min-width: 170px;
+}
+
+.notices {
+  display: grid;
+  gap: var(--op-s-2);
+  padding: var(--op-s-3) var(--op-s-4) 0;
+}
+
+/* Code value: masked by default; a revealed value gets the ink colour so it stands apart. */
+.codeLine {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--op-s-1);
+  min-height: 32px;
+}
+
+.codeValue {
+  color: var(--op-ink-3);
+  font-family: var(--op-mono);
+  font-size: var(--op-t-sm);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.codeValue[data-revealed] {
+  color: var(--op-ink);
+  font-weight: 600;
+}
+
+.ids,
+.lines {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lines {
+  min-width: 200px;
+  max-width: 300px;
+  font-size: var(--op-t-xs);
+  color: var(--op-ink-2);
+}
+
+.idLine {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-1);
+  min-width: 0;
+}
+
+.idName {
+  flex: none;
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+}
+
+.id {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reason {
+  color: var(--op-ink);
+  overflow-wrap: anywhere;
+}
+
+/* The redeeming customer opens in the inspector. */
+.person {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--op-brand);
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  transition-property: color, text-decoration-color;
+  transition-duration: var(--op-fast);
+}
+
+/* Keeps a 40 px tall target around the 28 px line. */
+.person::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.person:hover {
+  color: var(--op-brand-strong);
+  text-decoration-color: currentColor;
+}
+
+.person:focus-visible {
+  outline: 2px solid var(--op-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-2);
+  min-width: 190px;
+}
+
+/* A code waiting for a decision: its row and the decision row under it read as one unit. */
+.flagged td {
+  border-bottom-color: transparent;
+}
+
+.reviewRow td {
+  background: color-mix(in srgb, var(--op-warn-tint) 55%, var(--op-panel));
+}
+
+.review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--op-s-3);
+}
+
+.reviewNote {
+  flex: 1 1 360px;
+  max-width: 640px;
+}
+
+.note {
+  min-height: 64px;
+  font-size: var(--op-t-sm);
+}
+
+.decide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-2);
+  padding-bottom: 2px;
+}
+
+.pending {
+  color: var(--op-ink-2);
+  font-size: var(--op-t-sm);
+}
+
+@media (max-width: 1100px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .lines {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .actions {
+    min-width: 0;
+  }
+
+  .id {
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* The decision cell spans the card on phones instead of sitting beside its label. */
+  .reviewRow td {
+    grid-template-columns: 1fr;
+  }
+}

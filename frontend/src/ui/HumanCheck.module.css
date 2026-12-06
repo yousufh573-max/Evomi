@@ -1,0 +1,22 @@
+.wrap {
+  display: grid;
+  gap: var(--op-s-2);
+}
+
+.widget:empty {
+  display: none;
+}
+
+.status {
+  font-size: var(--op-t-sm);
+  color: var(--op-ink-3);
+}
+
+.problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-s-3);
+  font-size: var(--op-t-sm);
+  color: var(--op-bad);
+}

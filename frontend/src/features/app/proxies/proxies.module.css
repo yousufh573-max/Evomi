@@ -1,0 +1,589 @@
+/* Line anatomy: the first line taken apart, one part per row with its label on the left and the value in mono. */
+.anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: var(--op-s-2) var(--op-s-4);
+  list-style: none;
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-control);
+  background: #fff;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--op-s-3);
+  padding: 5px 0 5px 6px;
+  border-radius: 6px;
+  min-width: 0;
+}
+
+/* A hairline between rows; the separators shown in the one-line form are not needed when stacked. */
+.part + .part,
+.joiner + .part {
+  border-top: 1px solid var(--op-line);
+}
+
+.partValue {
+  order: 2;
+  font-family: var(--op-mono);
+  font-size: var(--op-t-sm);
+  color: #000;
+  overflow-wrap: anywhere;
+}
+
+.partLabel {
+  order: 1;
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+  color: #000;
+}
+
+/* A light square copy button at the end of each row. */
+.partCopy {
+  order: 3;
+  display: inline-flex;
+}
+
+.partCopy button {
+  border-color: var(--op-line);
+  background: var(--op-panel);
+  color: var(--op-ink);
+}
+
+.partCopy button:hover:not(:disabled) {
+  border-color: var(--op-line-strong);
+  background: var(--op-ground);
+}
+
+.joiner {
+  display: none;
+}
+
+.changed {
+  animation: flash 600ms var(--op-ease);
+}
+
+.changed .partLabel {
+  color: var(--op-brand);
+  font-weight: 700;
+}
+
+@keyframes flash {
+  from {
+    background: color-mix(in srgb, var(--op-mint) 45%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.rawLine {
+  display: block;
+  padding: var(--op-s-3);
+  border-radius: var(--op-r-control);
+  background: var(--op-forest);
+  color: var(--op-line-ink);
+  overflow-x: auto;
+}
+
+/* Settings beside lines */
+.work {
+  display: grid;
+  grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--op-s-4);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--op-s-4);
+  min-width: 0;
+}
+
+/* The last card in each column grows so both columns end on the same line. */
+.side > :last-child {
+  flex: 1 1 auto;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--op-s-4) var(--op-s-3);
+}
+
+/* In the two-column form, paired fields take one cell each like every other field. */
+.form .pair {
+  display: contents;
+}
+
+.form .aside,
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* Compact settings: segmented choices fill their column so paired rows line up. */
+.form fieldset > div {
+  display: flex;
+  width: 100%;
+}
+
+.form fieldset label {
+  flex: 1 1 0;
+}
+
+.form fieldset label > span {
+  width: 100%;
+  justify-content: center;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--op-s-3);
+}
+
+/* A link-weight action inside a field note, such as clearing the state that switched cities off. */
+.inlineAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--op-brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+.inlineAction:hover {
+  color: var(--op-brand-strong);
+}
+
+.aside {
+  margin-top: 0;
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+}
+
+.lines {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: var(--op-s-3);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-control);
+  background: var(--op-panel);
+  color: var(--op-ink);
+  font-family: var(--op-mono);
+  font-size: var(--op-t-sm);
+  line-height: 1.7;
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+  transition: opacity var(--op-fast);
+}
+
+/* New lines replace the old ones in place; nothing dims or blinks while they are made. */
+.lines[aria-busy='true'] {
+  opacity: 1;
+}
+
+.lines:focus-visible {
+  outline: none;
+  border-color: var(--op-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--op-brand) 22%, transparent);
+}
+
+.failure {
+  margin-top: var(--op-s-2);
+  color: var(--op-bad);
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+}
+
+.test {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--op-s-3);
+  padding-top: var(--op-s-3);
+  border-top: 1px solid var(--op-line);
+}
+
+.testLabel {
+  color: var(--op-ink);
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+}
+
+.testRow {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-2);
+  min-width: 0;
+}
+
+.command {
+  flex: 1;
+  min-width: 0;
+  padding: var(--op-s-2) var(--op-s-3);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-control);
+  background: var(--op-ground);
+  color: var(--op-ink);
+  font-size: var(--op-t-xs);
+  overflow-wrap: anywhere;
+}
+
+.testNote {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+}
+
+@media (max-width: 1100px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones (Android and iOS): one column, roomier taps, and nothing wider than the screen. */
+@media (max-width: 720px) {
+  .pair,
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .form .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1 / -1;
+    gap: var(--op-s-3);
+  }
+
+  .anatomy {
+    padding: var(--op-s-1) var(--op-s-3);
+  }
+
+  .part {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: var(--op-s-2);
+    padding: 4px 0 4px 2px;
+  }
+
+}
+
+/* Traffic left: a green card above the lines, with a GB/MB switch and the way to buy more. */
+.traffic {
+  display: grid;
+  gap: var(--op-s-3);
+  padding: var(--op-s-6);
+  border-radius: var(--op-r-panel);
+  background: #1a4b37;
+  color: var(--op-rail-ink);
+}
+
+.trafficHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--op-s-4);
+}
+
+.trafficTitles {
+  display: grid;
+  gap: 2px;
+}
+
+.trafficEyebrow {
+  color: var(--op-mint);
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+}
+
+.trafficTitle {
+  color: #fff;
+  font-size: var(--op-t-xl);
+  font-weight: 600;
+}
+
+.trafficAmount {
+  color: #fff;
+  font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.trafficNote {
+  color: var(--op-rail-ink-2);
+}
+
+.trafficUnit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--op-s-3) var(--op-s-4);
+  border: 1px solid color-mix(in srgb, white 14%, transparent);
+  border-radius: var(--op-r-control);
+  background: transparent;
+  color: var(--op-rail-ink);
+  font-weight: 500;
+}
+
+.trafficUnit strong {
+  color: #fff;
+}
+
+.trafficBuy {
+  justify-self: start;
+  margin-top: var(--op-s-4);
+}
+
+/* Support strip at the top of the Proxies page, exactly as wide as the cards below (same width and side padding). */
+.supportBar {
+  width: 100%;
+  max-width: 1280px;
+  padding: var(--op-s-5) var(--op-s-10) 0;
+}
+
+.supportInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* The message sits right beside the Contact support button, at the right end of the bar. */
+  justify-content: flex-end;
+  gap: var(--op-s-2) var(--op-s-4);
+  padding: var(--op-s-2) var(--op-s-2) var(--op-s-2) var(--op-s-4);
+  border-radius: var(--op-r-panel);
+  background: #1a4b37;
+  color: var(--op-rail-ink);
+  font-size: var(--op-t-md);
+}
+
+.supportButton {
+  gap: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .supportBar {
+    padding: var(--op-s-4) var(--op-s-4) 0;
+  }
+
+  .supportInner {
+    padding: var(--op-s-3);
+    font-size: var(--op-t-sm);
+  }
+
+  .supportButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* Wide screens: the cards reach the bottom of the window (same width as before), and the lines box takes the extra height. */
+@media (min-width: 1101px) {
+  .fill {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .fill > main {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fill .work {
+    flex: 1 1 auto;
+  }
+
+  .side > section:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side > section:last-child > :last-child {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side > section:last-child .lines {
+    flex: 1 1 auto;
+  }
+
+  /* Settings rows keep a fixed 24 px gap on wide screens. */
+  .side > section:last-child .form {
+    row-gap: var(--op-s-6);
+  }
+}
+
+/* Usage and payments: below the work area on smaller screens, a third column on very wide ones. */
+.extra {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1500px) {
+  .fill > main,
+  .fill .supportBar {
+    max-width: 1760px;
+  }
+
+  .fill .work {
+    grid-template-columns: minmax(360px, 420px) minmax(0, 1fr) minmax(300px, 380px);
+  }
+
+  .extra {
+    grid-column: auto;
+    display: flex;
+    align-items: stretch;
+  }
+}
+
+.sideLink {
+  gap: 4px;
+}
+
+.sideEmpty {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+}
+
+.usage {
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+.usageTotals {
+  display: flex;
+  gap: var(--op-s-6);
+  margin: 0;
+}
+
+.usageTotals div {
+  display: grid;
+}
+
+.usageTotals dt {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+}
+
+.usageTotals dd {
+  margin: 0;
+  color: var(--op-ink);
+  font-size: var(--op-t-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.usageBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 120px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--op-line);
+}
+
+.usageColumn {
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.usageColumn > span {
+  width: 100%;
+  max-width: 22px;
+  margin-inline: auto;
+  border-radius: 4px 4px 0 0;
+  background: var(--op-brand);
+}
+
+.payments {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.payment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--op-s-3);
+  padding: var(--op-s-3) 0;
+}
+
+.payment + .payment {
+  border-top: 1px solid var(--op-line);
+}
+
+.paymentMain {
+  display: grid;
+  min-width: 0;
+}
+
+.paymentMain strong {
+  color: var(--op-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.paymentMain span {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+}
+
+/* Buy traffic and Redeem code side by side when there is no traffic yet. */
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-2);
+}
+
+/* Gateway status in the Credential Gateway header. */
+.state {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--op-s-3);
+  border-radius: var(--op-r-pill);
+  font-size: var(--op-t-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stateReady {
+  background: var(--op-mint-pale);
+  color: var(--op-brand-strong);
+}
+
+.stateNot {
+  background: color-mix(in srgb, var(--op-bad) 12%, var(--op-panel));
+  color: var(--op-bad);
+}
+
+/* Hidden but still taking its place, so the lines box keeps its size. */
+.testHidden {
+  visibility: hidden;
+}

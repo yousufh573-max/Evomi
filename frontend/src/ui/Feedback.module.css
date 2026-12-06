@@ -1,0 +1,101 @@
+/* Status pills, banners, skeletons and empty states. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: var(--op-r-pill);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.ok { background: var(--op-ok-tint); color: var(--op-ok); }
+.warn { background: var(--op-warn-tint); color: var(--op-warn); }
+.bad { background: var(--op-bad-tint); color: var(--op-bad); }
+.info { background: var(--op-info-tint); color: var(--op-info); }
+.neutral { background: var(--op-sunken); color: var(--op-ink-2); }
+
+.banner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--op-s-3);
+  padding: var(--op-s-3) var(--op-s-4);
+  border-radius: var(--op-r-panel);
+  font-size: var(--op-t-sm);
+  line-height: 1.5;
+}
+
+.banner > svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.bannerBody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bannerTitle {
+  font-weight: 700;
+}
+
+.bannerAction {
+  align-self: center;
+}
+
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--op-sunken) 0%, color-mix(in srgb, var(--op-sunken) 55%, white) 50%, var(--op-sunken) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s var(--op-ease) infinite;
+}
+
+.skeletonDark {
+  background: linear-gradient(90deg, var(--op-rail-raise) 0%, color-mix(in srgb, var(--op-rail-raise) 80%, white) 50%, var(--op-rail-raise) 100%);
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--op-s-2);
+  padding: var(--op-s-8) var(--op-s-6);
+}
+
+.empty > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--op-ink-3);
+}
+
+.emptyTitle {
+  font-size: var(--op-t-lg);
+  font-weight: 700;
+  color: var(--op-ink);
+}
+
+.emptyText {
+  max-width: 52ch;
+  color: var(--op-ink-3);
+}
+
+.emptyAction {
+  margin-top: var(--op-s-2);
+}

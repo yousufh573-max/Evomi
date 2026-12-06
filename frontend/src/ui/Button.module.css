@@ -1,0 +1,130 @@
+.button {
+  --tint: var(--op-brand);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--op-s-2);
+  min-height: var(--op-control-h);
+  padding: 0 var(--op-s-4);
+  border: 1px solid transparent;
+  border-radius: var(--op-r-control);
+  font-size: var(--op-t-md);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: var(--op-fast);
+  transition-timing-function: var(--op-ease);
+}
+
+.button > svg {
+  flex-shrink: 0;
+}
+
+.button:active:not(:disabled):not([aria-disabled='true']):not(.static) {
+  scale: 0.96;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.sm {
+  min-height: var(--op-control-h-sm);
+  padding: 0 var(--op-s-3);
+  font-size: var(--op-t-sm);
+}
+
+/* Small buttons keep a 40 px target through an invisible extension. */
+.sm::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.primary {
+  background: var(--op-brand);
+  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background: var(--op-brand-strong);
+}
+
+.secondary {
+  background: var(--op-panel);
+  border-color: var(--op-line-strong);
+  color: var(--op-ink);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--op-sunken);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--op-ink-2);
+}
+.quiet:hover:not(:disabled) {
+  background: var(--op-sunken);
+  color: var(--op-ink);
+}
+
+.danger {
+  background: var(--op-bad);
+  color: #fff;
+}
+.danger:hover:not(:disabled) {
+  background: var(--op-bad-strong);
+}
+
+.onDark {
+  background: color-mix(in srgb, var(--op-mint) 14%, transparent);
+  color: var(--op-rail-ink);
+}
+.onDark:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--op-mint) 22%, transparent);
+}
+
+.mint {
+  background: var(--op-mint);
+  color: var(--op-forest);
+}
+.mint:hover:not(:disabled) {
+  background: var(--op-mint-pale);
+}
+
+.block {
+  width: 100%;
+}
+
+.iconOnly {
+  padding: 0;
+  width: var(--op-control-h);
+}
+.iconOnly.sm {
+  width: var(--op-control-h-sm);
+}
+
+.iconOnly.sm::after {
+  inset: -4px;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}

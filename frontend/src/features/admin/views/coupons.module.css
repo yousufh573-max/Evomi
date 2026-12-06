@@ -1,0 +1,172 @@
+/* Coupons: the campaign table, its usage meter, and the create/edit form's unit boxes. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-2);
+  padding: var(--op-s-3) var(--op-s-4);
+  border-bottom: 1px solid var(--op-line);
+}
+
+.notices {
+  display: grid;
+  gap: var(--op-s-2);
+  padding: var(--op-s-3) var(--op-s-4) 0;
+}
+
+.loading {
+  display: grid;
+  gap: var(--op-s-2);
+  padding: var(--op-s-4);
+}
+
+.loadingTight {
+  display: grid;
+  gap: var(--op-s-2);
+}
+
+/* "On this page: 12 · Active now: 4 · Reserved uses: 7", read as one line beside the panel title. */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-1) var(--op-s-5);
+  margin: 0;
+  font-size: var(--op-t-sm);
+}
+
+.summary div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.summary dt {
+  color: var(--op-ink-3);
+}
+
+.summary dd {
+  margin: 0;
+  color: var(--op-ink);
+  font-family: var(--op-mono);
+  font-weight: 600;
+}
+
+.code {
+  font-family: var(--op-mono);
+  font-size: var(--op-t-sm);
+  letter-spacing: 0.02em;
+}
+
+.wrapId {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--op-ink-3);
+}
+
+/* Uses: count, a thin bar against the limit, then what is reserved and consumed. */
+.usage {
+  display: grid;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.usageOf {
+  color: var(--op-ink-3);
+  font-weight: 500;
+}
+
+.track {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: 4px;
+  border-radius: var(--op-r-pill);
+  background: var(--op-sunken);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--op-brand);
+}
+
+.fill[data-full] {
+  background: var(--op-warn);
+}
+
+/* A number box with "%", "$" or "GB" drawn inside it. */
+.unit {
+  position: relative;
+  display: block;
+}
+
+.unitText {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.unit[data-side='end'] .unitText {
+  right: var(--op-s-3);
+}
+
+.unit[data-side='start'] .unitText {
+  left: var(--op-s-3);
+}
+
+.unit[data-side='end'] input {
+  padding-right: 44px;
+}
+
+.unit[data-side='start'] input {
+  padding-left: 28px;
+}
+
+.unit input {
+  font-variant-numeric: tabular-nums;
+}
+
+.formLead {
+  margin-bottom: var(--op-s-4);
+}
+
+.factNote {
+  display: block;
+  margin-top: 2px;
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 500;
+}
+
+.endRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--op-s-3);
+}
+
+.endRow > :first-child {
+  flex: 1 1 240px;
+}
+
+/* Lines the button up with the input, below the field label. */
+.endRow > button {
+  margin-top: 25px;
+}
+
+.usesBox {
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-panel);
+  overflow: clip;
+}
+
+@media (max-width: 560px) {
+  .endRow > button {
+    margin-top: 0;
+  }
+}

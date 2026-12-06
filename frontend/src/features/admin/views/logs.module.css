@@ -1,0 +1,68 @@
+/* Logs: filter row above a dense entry table. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--op-s-3);
+  padding: var(--op-s-3) var(--op-s-4);
+  border-bottom: 1px solid var(--op-line);
+}
+
+.filter {
+  flex: 0 1 200px;
+  min-width: 150px;
+}
+
+.limit {
+  margin-left: auto;
+  padding-bottom: 6px;
+}
+
+.banner {
+  padding: var(--op-s-3) var(--op-s-4) 0;
+}
+
+.loading {
+  display: grid;
+  gap: var(--op-s-2);
+  padding: var(--op-s-4);
+}
+
+.mono {
+  font-family: var(--op-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.request {
+  min-width: 160px;
+  max-width: 280px;
+}
+
+.message {
+  min-width: 260px;
+  color: var(--op-ink);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 720px) {
+  .limit {
+    margin-left: 0;
+    flex-basis: 100%;
+    padding-bottom: 0;
+  }
+
+  .request,
+  .message {
+    min-width: 0;
+    max-width: none;
+  }
+}

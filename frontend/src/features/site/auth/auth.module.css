@@ -1,0 +1,237 @@
+/* Customer sign-in and sign-up: one white card on the dark forest page, outside the site frame. */
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--op-s-10) var(--op-s-4);
+  background: var(--op-forest);
+}
+
+.column {
+  width: min(420px, 100%);
+  display: grid;
+  gap: var(--op-s-5);
+}
+
+.home {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 var(--op-s-2) 0 0;
+  border-radius: var(--op-r-control);
+  color: #fff;
+  font-size: var(--op-t-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.home:focus-visible {
+  outline: 2px solid var(--op-mint);
+  outline-offset: 2px;
+}
+
+.card {
+  --pad: var(--op-s-6);
+  display: grid;
+  gap: var(--op-s-6);
+  padding: var(--op-s-8) var(--pad) var(--pad);
+  border-radius: var(--op-r-feature);
+  background: var(--op-panel);
+  box-shadow: var(--op-float);
+}
+
+.head {
+  display: grid;
+  gap: var(--op-s-2);
+}
+
+.title {
+  font-size: var(--op-t-3xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.promise {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-md);
+}
+
+.form {
+  display: grid;
+  gap: var(--op-s-5);
+}
+
+/* A password box with its show/hide switch inside the right edge. */
+.secret {
+  position: relative;
+}
+
+.secret input {
+  padding-right: 48px;
+}
+
+.secret .reveal {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  translate: 0 -50%;
+}
+
+/* Silent until a limit is reached; while empty it takes no room but stays a live region. */
+.limit {
+  color: var(--op-warn);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+}
+
+.limit:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Password strength: three segments plus a word, so the level never rests on colour alone. */
+.strength {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 28px) 7ch;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.rule {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+}
+
+.segment {
+  height: 4px;
+  border-radius: var(--op-r-pill);
+  background: var(--op-line);
+  transition-property: background-color;
+  transition-duration: var(--op-base);
+  transition-timing-function: var(--op-ease);
+}
+
+.strength[data-level='1'] .segment[data-on='true'] {
+  background: var(--op-bad);
+}
+
+.strength[data-level='2'] .segment[data-on='true'] {
+  background: var(--op-warn);
+}
+
+.strength[data-level='3'] .segment[data-on='true'] {
+  background: var(--op-ok);
+}
+
+.strengthWord {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+  text-align: right;
+}
+
+.submit {
+  min-height: 44px;
+  font-size: var(--op-t-lg);
+}
+
+.switch {
+  /* A shaded strip across the bottom of the card instead of a dividing line. */
+  margin: 0 calc(var(--pad) * -1) calc(var(--pad) * -1);
+  padding: var(--op-s-3) var(--pad);
+  border-radius: 0 0 16px 16px;
+  background: var(--op-sunken);
+  color: var(--op-ink-3);
+  text-align: center;
+}
+
+.switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+}
+
+.help {
+  color: var(--op-rail-ink-2);
+  font-size: var(--op-t-sm);
+  text-align: center;
+}
+
+.help a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.help a:focus-visible {
+  outline: 2px solid var(--op-mint);
+  outline-offset: 2px;
+}
+
+/* Placeholder card while the session is checked or the visitor is sent on. */
+.waiting {
+  display: grid;
+  gap: var(--op-s-5);
+}
+
+.waitingField {
+  display: grid;
+  gap: var(--op-s-2);
+}
+
+@media (max-width: 480px) {
+  .page {
+    place-items: start center;
+    padding-top: var(--op-s-6);
+  }
+
+  .card {
+    --pad: var(--op-s-5);
+    padding-top: var(--op-s-6);
+  }
+
+  .title {
+    font-size: var(--op-t-2xl);
+  }
+
+  /* 16 px text stops phones from zooming into the field. */
+  .form :global(input) {
+    min-height: 44px;
+    font-size: var(--op-t-lg);
+  }
+}
+
+/* Fields are told apart by shade, never by an outline: grey at rest, darker on hover, mint while typing, red-tinted when wrong. */
+.card input:not([type='checkbox']):not([type='radio']) {
+  border-color: transparent;
+  background: var(--op-sunken);
+  box-shadow: none;
+  transition-property: background-color;
+}
+
+.card input:not([type='checkbox']):not([type='radio']):hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--op-sunken) 70%, var(--op-line-strong));
+}
+
+.card input:not([type='checkbox']):not([type='radio']):focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--op-mint-pale) 75%, var(--op-panel));
+}
+
+.card input:not([type='checkbox']):not([type='radio'])[aria-invalid='true'] {
+  border-color: transparent;
+  background: var(--op-bad-tint);
+}

@@ -1,0 +1,171 @@
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+  color: var(--op-ink);
+}
+
+.note {
+  font-size: var(--op-t-xs);
+  color: var(--op-ink-3);
+}
+
+.error {
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+  color: var(--op-bad);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--op-control-h);
+  padding: 0 var(--op-s-3);
+  border: 1px solid var(--op-line-strong);
+  border-radius: var(--op-r-control);
+  background: var(--op-panel);
+  color: var(--op-ink);
+  font-size: var(--op-t-md);
+  transition-property: border-color, box-shadow;
+  transition-duration: var(--op-fast);
+}
+
+.control::placeholder {
+  color: var(--op-ink-4);
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--op-ink-4);
+}
+
+.control:focus-visible {
+  outline: none;
+  border-color: var(--op-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--op-brand) 22%, transparent);
+}
+
+.control:disabled {
+  background: var(--op-sunken);
+  color: var(--op-ink-3);
+  cursor: not-allowed;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--op-bad);
+}
+
+textarea.control {
+  min-height: 88px;
+  padding: var(--op-s-2) var(--op-s-3);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select.control {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2356655d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.mono {
+  font-family: var(--op-mono);
+  font-size: var(--op-t-sm);
+}
+
+.sm {
+  min-height: var(--op-control-h-sm);
+  font-size: var(--op-t-sm);
+}
+
+/* Hint: an info icon with a tooltip, shown on hover or while the field it belongs to has focus. */
+.hint {
+  position: relative;
+  display: inline-flex;
+  color: var(--op-ink-3);
+  cursor: help;
+}
+
+.hint svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hintText {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(280px, 70vw);
+  padding: var(--op-s-2) var(--op-s-3);
+  border-radius: var(--op-r-control);
+  background: var(--op-forest);
+  color: var(--op-rail-ink);
+  font-size: var(--op-t-xs);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+  box-shadow: var(--op-float);
+  opacity: 0;
+  translate: -50% 4px;
+  pointer-events: none;
+  transition-property: opacity, translate;
+  transition-duration: var(--op-fast);
+  transition-timing-function: var(--op-ease);
+}
+
+.below {
+  top: calc(100% + 8px);
+  bottom: auto;
+  translate: -50% -4px;
+}
+
+.hint:hover .hintText,
+.field:focus-within .hintText,
+:global(.op-hint-scope):focus-within .hintText {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* Inside a dialog the space above a field is clipped by the scrolling body, so tips open below. */
+:global(dialog) .hintText {
+  top: calc(100% + 8px);
+  bottom: auto;
+  translate: -50% -4px;
+}
+
+:global(dialog) .hint:hover .hintText,
+:global(dialog) .field:focus-within .hintText {
+  translate: -50% 0;
+}
+
+/* On narrow screens a tip opens from the field's left edge and never wider than the field, so it cannot leave the screen. */
+@media (max-width: 560px) {
+  .field {
+    position: relative;
+  }
+
+  .field .hint {
+    position: static;
+  }
+
+  .field .hint .hintText {
+    left: 0;
+    max-width: 100%;
+    translate: 0 4px;
+  }
+
+  .field .hint:hover .hintText,
+  .field:focus-within .hint .hintText {
+    translate: 0 0;
+  }
+}

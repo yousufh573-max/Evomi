@@ -1,0 +1,188 @@
+/* Public site frame: a dark header that the home page's first band continues, and a plain footer. */
+.site {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--op-ground);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--op-forest);
+  color: var(--op-rail-ink);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-6);
+  width: min(1200px, 100% - 32px);
+  height: 68px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: var(--op-t-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-1);
+  margin-right: auto;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--op-s-3);
+  border-radius: var(--op-r-control);
+  color: var(--op-rail-ink-2);
+  font-weight: 500;
+  text-decoration: none;
+  transition-property: color, background-color;
+  transition-duration: var(--op-fast);
+}
+
+.link:hover,
+.link[aria-current='page'] {
+  color: #fff;
+  background: color-mix(in srgb, var(--op-mint) 10%, transparent);
+}
+
+.link:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--op-mint);
+  outline-offset: 2px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-2);
+}
+
+.menuButton {
+  display: none;
+}
+
+.sheet {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .links,
+  .account .wide {
+    display: none;
+  }
+
+  .bar {
+    gap: var(--op-s-3);
+  }
+
+  .account {
+    margin-left: auto;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .sheet[data-open='true'] {
+    display: grid;
+    gap: 2px;
+    padding: var(--op-s-2) var(--op-s-4) var(--op-s-4);
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--op-line);
+  background: var(--op-panel);
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+}
+
+.footerInner {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--op-s-6);
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+  padding: var(--op-s-14) 0 var(--op-s-8);
+}
+
+.footerBrand {
+  display: grid;
+  align-content: start;
+  gap: var(--op-s-2);
+}
+
+.footerBrand .brand {
+  color: var(--op-ink);
+}
+
+.footerTitle {
+  margin-bottom: var(--op-s-2);
+  color: var(--op-ink);
+  font-size: var(--op-t-sm);
+  font-weight: 700;
+}
+
+.footerList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerList a {
+  color: var(--op-ink-2);
+  text-decoration: none;
+}
+
+.footerList a:hover {
+  color: var(--op-brand);
+  text-decoration: underline;
+}
+
+.legal {
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+  padding: var(--op-s-4) 0 var(--op-s-6);
+}
+
+@media (max-width: 760px) {
+  .footerInner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Taller footer links so each one is an easy tap. */
+  .footerList {
+    gap: 0;
+  }
+
+  .footerList a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .brand {
+    min-height: 44px;
+  }
+
+  .footerBrand {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,365 @@
+/* Layout pieces shared by console views. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--op-s-3);
+}
+
+.toolbar > .grow {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.search {
+  display: flex;
+  gap: var(--op-s-2);
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.stack {
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-s-2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--op-s-3) var(--op-s-4);
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.facts dt {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--op-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+}
+
+.section {
+  display: grid;
+  gap: var(--op-s-3);
+  padding-top: var(--op-s-4);
+  border-top: 1px solid var(--op-line);
+}
+
+.section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sectionTitle {
+  font-size: var(--op-t-md);
+  font-weight: 700;
+  color: var(--op-ink);
+}
+
+.form {
+  display: grid;
+  gap: var(--op-s-3);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--op-s-3);
+}
+
+.code {
+  font-family: var(--op-mono);
+  font-size: var(--op-t-xs);
+  overflow-wrap: anywhere;
+}
+
+/* Work area with the docked inspector beside it */
+.inspectorHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--op-s-2);
+  padding: var(--op-s-3) var(--op-s-3) var(--op-s-3) var(--op-s-4);
+  border-bottom: 1px solid var(--op-line);
+}
+
+.inspectorTitle {
+  font-size: var(--op-t-lg);
+  font-weight: 700;
+  outline: none;
+}
+
+.inspectorBody {
+  display: grid;
+  align-content: start;
+  gap: var(--op-s-4);
+  padding: var(--op-s-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--op-brand);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Details open centred over the page, wide enough for the customer's tables; phones get the whole screen. */
+.sheet {
+  width: min(760px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(88dvh, 920px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--op-panel);
+  color: var(--op-ink-2);
+  box-shadow: var(--op-float);
+  overflow: hidden;
+}
+
+.sheet[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: rise var(--op-base) var(--op-ease);
+}
+
+.sheet::backdrop {
+  background: var(--op-overlay);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sheet {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sign-in */
+.signInPage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--op-s-6) var(--op-s-4);
+  background: var(--op-forest);
+}
+
+.signInCard {
+  width: min(400px, 100%);
+  display: grid;
+  gap: var(--op-s-5);
+  padding: var(--op-s-6);
+  border-radius: 16px;
+  background: var(--op-panel);
+  box-shadow: var(--op-float);
+}
+
+.signInBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--op-ink);
+  font-weight: 700;
+}
+
+.signInTitle {
+  font-size: var(--op-t-2xl);
+  font-weight: 700;
+}
+
+.decide {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.railFoot {
+  display: grid;
+  gap: var(--op-s-2);
+}
+
+.railWho {
+  color: var(--op-rail-ink-2);
+  font-size: var(--op-t-xs);
+  overflow-wrap: anywhere;
+}
+
+.loadingConsole {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+.queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--op-s-3);
+}
+
+.queueItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--op-s-3);
+  padding: var(--op-s-3) var(--op-s-4);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-control);
+  color: var(--op-ink);
+  text-decoration: none;
+  transition-property: border-color, background-color;
+  transition-duration: var(--op-fast);
+}
+
+.queueItem:hover {
+  border-color: var(--op-ink-4);
+  background: var(--op-ground);
+}
+
+.queueCount {
+  font-size: var(--op-t-2xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.queueCount[data-waiting='true'] {
+  color: var(--op-warn);
+}
+
+/* Overview figures: flat white cards on the ground, a label, one large tabular value and a line of context. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--op-s-3);
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: var(--op-s-2);
+  min-width: 0;
+  padding: var(--op-s-4);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-panel);
+  background: var(--op-panel);
+}
+
+.stat dt {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+}
+
+.stat dd {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+}
+
+.statValue {
+  overflow: hidden;
+  color: var(--op-ink);
+  font-family: var(--op-mono);
+  font-size: var(--op-t-3xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statNote {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+}
+
+@media (max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.padded {
+  padding: var(--op-s-4);
+}
+
+.grow {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.alignEnd {
+  align-self: flex-end;
+}
+
+.clip {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A subtle edge keeps screenshots from melting into the dialog. */
+.receipt {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: var(--op-r-control);
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}

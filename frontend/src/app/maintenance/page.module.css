@@ -1,0 +1,74 @@
+/* Maintenance: the whole screen in the dark forest, text set at the left of a narrow column. */
+.page {
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: var(--op-s-10) var(--op-s-4);
+  background: var(--op-forest);
+  color: var(--op-rail-ink);
+}
+
+.inner {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--op-s-6);
+  color: #fff;
+  font-size: var(--op-t-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.page .title {
+  color: #fff;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.text {
+  max-width: 52ch;
+  color: var(--op-rail-ink-2);
+  font-size: var(--op-t-lg);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-3);
+  margin-top: var(--op-s-4);
+}
+
+.help {
+  margin-top: var(--op-s-2);
+  color: var(--op-rail-ink-2);
+  font-size: var(--op-t-sm);
+}
+
+.page a:focus-visible {
+  outline-color: var(--op-mint);
+}
+
+.help a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .actions > a {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+}
