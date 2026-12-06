@@ -1,0 +1,78 @@
+.region {
+  position: fixed;
+  z-index: 3000;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  right: var(--op-s-4);
+  bottom: calc(var(--op-s-4) + var(--op-tabs-h, 0px));
+  display: grid;
+  gap: var(--op-s-2);
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.note {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--op-s-3);
+  padding: var(--op-s-3) var(--op-s-3) var(--op-s-3) var(--op-s-4);
+  border-radius: var(--op-r-panel);
+  background: var(--op-forest);
+  color: var(--op-rail-ink);
+  font-family: var(--op-sans);
+  font-size: var(--op-t-sm);
+  line-height: 1.45;
+  box-shadow: var(--op-float);
+  pointer-events: auto;
+  animation: enter var(--op-base) var(--op-ease);
+}
+
+.note > svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.error > svg { color: var(--op-rail-bad); }
+.success > svg { color: var(--op-mint); }
+.info > svg { color: var(--op-rail-ink-2); }
+
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--op-rail-ink-2);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: color-mix(in srgb, var(--op-mint) 14%, transparent);
+  color: var(--op-rail-ink);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  .region {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    bottom: calc(16px + var(--op-tabs-h, 0px));
+  }
+}

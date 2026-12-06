@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-20T00:00:00Z",
+  "title": "Design System: opproxy",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Forest Signal Green",
+        "source": "Default of NEXT_PUBLIC_BRAND_PRIMARY; --op-brand.",
+        "canonical": "#245d49",
+        "oklch": "oklch(43.4% 0.069 167.2)",
+        "tonalRamp": [
+          "#000f09",
+          "#032c1f",
+          "#0e4b38",
+          "#326a55",
+          "#538b75",
+          "#74ad96",
+          "#99d3bb",
+          "#c3fee5"
+        ]
+      },
+      "brand-strong": {
+        "role": "primary",
+        "displayName": "Deep Forest Press",
+        "source": "Default of NEXT_PUBLIC_BRAND_PRIMARY_HOVER; --op-brand-strong.",
+        "canonical": "#1d4d3d",
+        "oklch": "oklch(38.2% 0.059 168.4)",
+        "tonalRamp": [
+          "#010f09",
+          "#052b20",
+          "#194a3a",
+          "#396957",
+          "#598977",
+          "#7aab98",
+          "#9fd1bd",
+          "#c9fce7"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Soft Mint",
+        "source": "Default of NEXT_PUBLIC_BRAND_ACCENT; --op-mint.",
+        "canonical": "#7fc9ad",
+        "oklch": "oklch(77.9% 0.085 168.2)",
+        "tonalRamp": [
+          "#000f09",
+          "#032c1f",
+          "#0d4b39",
+          "#1e6d54",
+          "#448d74",
+          "#66b094",
+          "#8cd6ba",
+          "#c2fee6"
+        ]
+      },
+      "mint-pale": {
+        "role": "secondary",
+        "displayName": "Pale Mint",
+        "source": "Default of NEXT_PUBLIC_BRAND_MARK_LIGHT; --op-mint-pale.",
+        "canonical": "#cee5d4",
+        "oklch": "oklch(90.0% 0.033 153.6)",
+        "tonalRamp": [
+          "#010f05",
+          "#17291c",
+          "#324538",
+          "#4f6355",
+          "#6e8374",
+          "#8fa595",
+          "#b4cbba",
+          "#def6e4"
+        ]
+      },
+      "forest": {
+        "role": "tertiary",
+        "displayName": "Dark Forest",
+        "source": "Default of NEXT_PUBLIC_BRAND_DARK; --op-forest and --op-rail.",
+        "canonical": "#18362d",
+        "oklch": "oklch(30.6% 0.040 171.9)",
+        "tonalRamp": [
+          "#000f0a",
+          "#0c2a22",
+          "#29473d",
+          "#46655b",
+          "#65857a",
+          "#86a79b",
+          "#abcdc1",
+          "#d5f8eb"
+        ]
+      },
+      "rail-raise": {
+        "role": "tertiary",
+        "displayName": "Raised Forest",
+        "source": "color-mix(in srgb, var(--op-forest) 93%, white)",
+        "canonical": "#28443c",
+        "oklch": "oklch(36.2% 0.037 174.1)",
+        "tonalRamp": [
+          "#010f0a",
+          "#0e2a23",
+          "#2a463e",
+          "#48655c",
+          "#67857c",
+          "#87a69d",
+          "#acccc2",
+          "#d6f7ed"
+        ]
+      },
+      "line-well": {
+        "role": "tertiary",
+        "displayName": "Line Well",
+        "source": "color-mix(in srgb, black 22%, var(--op-forest)) (literal in site.module.css)",
+        "canonical": "#132a23",
+        "oklch": "oklch(26.4% 0.032 172.0)",
+        "tonalRamp": [
+          "#000f0a",
+          "#122922",
+          "#2e453e",
+          "#4b645b",
+          "#6a847b",
+          "#8ba59c",
+          "#b0cbc2",
+          "#daf6ec"
+        ]
+      },
+      "rail-ink": {
+        "role": "tertiary",
+        "displayName": "Rail Ink",
+        "source": "--op-rail-ink",
+        "canonical": "#e6efe9",
+        "oklch": "oklch(94.4% 0.012 157.0)",
+        "tonalRamp": [
+          "#070d09",
+          "#1f2622",
+          "#3b423d",
+          "#58605b",
+          "#78807a",
+          "#98a19b",
+          "#bec7c1",
+          "#e8f1eb"
+        ]
+      },
+      "rail-ink-2": {
+        "role": "tertiary",
+        "displayName": "Rail Ink Muted",
+        "source": "--op-rail-ink-2",
+        "canonical": "#b4cbc0",
+        "oklch": "oklch(82.2% 0.029 165.3)",
+        "tonalRamp": [
+          "#010f08",
+          "#162921",
+          "#31453c",
+          "#4f635a",
+          "#6e8379",
+          "#8ea59a",
+          "#b3cabf",
+          "#ddf5ea"
+        ]
+      },
+      "line-ink": {
+        "role": "tertiary",
+        "displayName": "Line Ink",
+        "source": "Literal #f3f8f5 in proxies.module.css and site.module.css; not yet an --op token.",
+        "canonical": "#f3f8f5",
+        "oklch": "oklch(97.5% 0.007 160.1)",
+        "tonalRamp": [
+          "#090c0a",
+          "#212523",
+          "#3d413e",
+          "#5b5f5c",
+          "#7a7e7c",
+          "#9ba09d",
+          "#c1c5c2",
+          "#ebf0ed"
+        ]
+      },
+      "rail-amber": {
+        "role": "tertiary",
+        "displayName": "Rail Amber",
+        "source": "Literal #f2c768 in ConsoleShell and CustomerArea; not yet an --op token.",
+        "canonical": "#f2c768",
+        "oklch": "oklch(84.9% 0.124 85.2)",
+        "tonalRamp": [
+          "#110a00",
+          "#302200",
+          "#513c04",
+          "#755914",
+          "#9b771d",
+          "#c19835",
+          "#e8be5f",
+          "#ffedc7"
+        ]
+      },
+      "rail-amber-ink": {
+        "role": "tertiary",
+        "displayName": "Rail Amber Ink",
+        "source": "Literal #3d2a00 on the rail badge.",
+        "canonical": "#3d2a00",
+        "oklch": "oklch(30.0% 0.062 82.0)",
+        "tonalRamp": [
+          "#110a00",
+          "#302103",
+          "#503c15",
+          "#6f5a33",
+          "#907a52",
+          "#b29b72",
+          "#d8c197",
+          "#feeccd"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Warm Ground",
+        "source": "--op-ground",
+        "canonical": "#f5f6f3",
+        "oklch": "oklch(97.2% 0.004 121.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242422",
+          "#3f403e",
+          "#5d5e5b",
+          "#7d7e7b",
+          "#9e9f9c",
+          "#c3c4c2",
+          "#eeefec"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "source": "--op-panel",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Sunken Sage",
+        "source": "--op-sunken",
+        "canonical": "#eef1ec",
+        "oklch": "oklch(95.4% 0.007 132.4)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232521",
+          "#3e413d",
+          "#5c5e5a",
+          "#7c7e7a",
+          "#9d9f9b",
+          "#c2c5c0",
+          "#edf0eb"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "source": "--op-line",
+        "canonical": "#e0e5de",
+        "oklch": "oklch(91.6% 0.011 136.6)",
+        "tonalRamp": [
+          "#090c08",
+          "#222520",
+          "#3d413c",
+          "#5b5f59",
+          "#7a7f79",
+          "#9ba099",
+          "#c1c6bf",
+          "#ebf0e9"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "source": "--op-line-strong",
+        "canonical": "#c6cec5",
+        "oklch": "oklch(84.3% 0.015 142.2)",
+        "tonalRamp": [
+          "#080d07",
+          "#20261f",
+          "#3b423b",
+          "#596058",
+          "#788077",
+          "#99a198",
+          "#bfc7be",
+          "#e9f1e8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "source": "--op-ink",
+        "canonical": "#13201a",
+        "oklch": "oklch(22.9% 0.022 164.3)",
+        "tonalRamp": [
+          "#030e09",
+          "#1a2721",
+          "#35443d",
+          "#53625a",
+          "#72827a",
+          "#93a39b",
+          "#b8c9c0",
+          "#e2f3eb"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "source": "--op-ink-2",
+        "canonical": "#33423b",
+        "oklch": "oklch(36.3% 0.023 165.1)",
+        "tonalRamp": [
+          "#030e09",
+          "#192821",
+          "#35443d",
+          "#52625a",
+          "#71827a",
+          "#92a39b",
+          "#b7c9c0",
+          "#e1f4eb"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "source": "--op-ink-3",
+        "canonical": "#56655d",
+        "oklch": "oklch(49.2% 0.022 162.2)",
+        "tonalRamp": [
+          "#030e08",
+          "#1a2721",
+          "#35443c",
+          "#53625a",
+          "#728279",
+          "#93a39a",
+          "#b8c9c0",
+          "#e2f3ea"
+        ]
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "source": "--op-ink-4",
+        "canonical": "#627069",
+        "oklch": "oklch(53.1% 0.020 164.1)",
+        "tonalRamp": [
+          "#040e09",
+          "#1b2721",
+          "#36433d",
+          "#54615b",
+          "#73817a",
+          "#94a39b",
+          "#b9c8c1",
+          "#e3f3eb"
+        ]
+      },
+      "ok": {
+        "role": "state",
+        "displayName": "Done Green",
+        "source": "--op-ok",
+        "canonical": "#1c6a4e",
+        "oklch": "oklch(47.0% 0.088 164.7)",
+        "tonalRamp": [
+          "#000f08",
+          "#032c1d",
+          "#0e4b36",
+          "#206d51",
+          "#458e70",
+          "#67b091",
+          "#8dd7b6",
+          "#c3fee2"
+        ]
+      },
+      "ok-tint": {
+        "role": "state",
+        "displayName": "Done Tint",
+        "source": "--op-ok-tint",
+        "canonical": "#e2f2e9",
+        "oklch": "oklch(94.7% 0.021 161.5)",
+        "tonalRamp": [
+          "#040e08",
+          "#1b2721",
+          "#36433c",
+          "#54615a",
+          "#738179",
+          "#94a39a",
+          "#b9c9c0",
+          "#e3f3ea"
+        ]
+      },
+      "warn": {
+        "role": "state",
+        "displayName": "Waiting Amber",
+        "source": "--op-warn",
+        "canonical": "#8a5800",
+        "oklch": "oklch(50.4% 0.108 71.5)",
+        "tonalRamp": [
+          "#130900",
+          "#331f03",
+          "#593701",
+          "#7f530e",
+          "#a57129",
+          "#c8934d",
+          "#f0b873",
+          "#fdebd6"
+        ]
+      },
+      "warn-tint": {
+        "role": "state",
+        "displayName": "Waiting Tint",
+        "source": "--op-warn-tint",
+        "canonical": "#fbefd4",
+        "oklch": "oklch(95.5% 0.038 86.9)",
+        "tonalRamp": [
+          "#110a00",
+          "#2c230d",
+          "#483f28",
+          "#675d45",
+          "#877c64",
+          "#a99d84",
+          "#cfc3a9",
+          "#f9edd3"
+        ]
+      },
+      "bad": {
+        "role": "state",
+        "displayName": "Failure Red",
+        "source": "--op-bad",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4b0101",
+          "#7a0907",
+          "#ac1d17",
+          "#d2463a",
+          "#f96a5b",
+          "#fcada1",
+          "#fee9e5"
+        ]
+      },
+      "bad-strong": {
+        "role": "state",
+        "displayName": "Failure Red Press",
+        "source": "--op-bad-strong",
+        "canonical": "#8f1d17",
+        "oklch": "oklch(42.6% 0.150 28.5)",
+        "tonalRamp": [
+          "#1e0101",
+          "#490504",
+          "#7c0103",
+          "#a13027",
+          "#c75347",
+          "#ed7567",
+          "#feaca0",
+          "#fde9e6"
+        ]
+      },
+      "bad-tint": {
+        "role": "state",
+        "displayName": "Failure Tint",
+        "source": "--op-bad-tint",
+        "canonical": "#fdeae7",
+        "oklch": "oklch(95.1% 0.021 28.3)",
+        "tonalRamp": [
+          "#130806",
+          "#2e201e",
+          "#4a3c39",
+          "#695957",
+          "#8a7976",
+          "#ab9a97",
+          "#d2bfbc",
+          "#fdeae7"
+        ]
+      },
+      "info": {
+        "role": "state",
+        "displayName": "Info Blue",
+        "source": "--op-info",
+        "canonical": "#20577c",
+        "oklch": "oklch(43.9% 0.084 241.8)",
+        "tonalRamp": [
+          "#000c19",
+          "#00273f",
+          "#064468",
+          "#2d6389",
+          "#4d83ab",
+          "#6ea5ce",
+          "#93cbf6",
+          "#e1f1fd"
+        ]
+      },
+      "info-tint": {
+        "role": "state",
+        "displayName": "Info Tint",
+        "source": "--op-info-tint",
+        "canonical": "#e5eff6",
+        "oklch": "oklch(94.7% 0.014 238.0)",
+        "tonalRamp": [
+          "#060c11",
+          "#1e252a",
+          "#394147",
+          "#565f65",
+          "#767f85",
+          "#97a0a6",
+          "#bcc6cc",
+          "#e6f0f7"
+        ]
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Forest Overlay",
+        "source": "--op-overlay; dialog and drawer backdrop",
+        "canonical": "rgb(12 24 19 / 0.48)"
+      }
+    },
+    "brandOverrides": {
+      "note": "Five brand colours are deployment-configurable: frontend/src/lib/brand.ts validates six-digit hex from NEXT_PUBLIC_BRAND_* and app/layout.tsx injects them over the --op-* defaults. The mark third bar (--op-mark-deep) follows the primary colour.",
+      "map": {
+        "brand": "NEXT_PUBLIC_BRAND_PRIMARY",
+        "brand-strong": "NEXT_PUBLIC_BRAND_PRIMARY_HOVER",
+        "mint": "NEXT_PUBLIC_BRAND_ACCENT",
+        "mint-pale": "NEXT_PUBLIC_BRAND_MARK_LIGHT",
+        "forest": "NEXT_PUBLIC_BRAND_DARK"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Public first-band headline only, max 16ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Public band and closing titles; public page titles use clamp(2rem, 1.5rem + 2vw, 3rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Console page titles, sign-in titles, queue counts."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Panel, inspector and empty-state titles; dialog titles at 18px."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Public offer sentence, max 54ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All console text (the 14px console base)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, segmented options, small buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Table headers, definition terms, pills, field notes and errors."
+      },
+      "mono-line": {
+        "displayName": "Mono Line",
+        "purpose": "Proxy lines, hosts, keys, codes, commands."
+      },
+      "mono-figure": {
+        "displayName": "Mono Figure",
+        "purpose": "Order-strip prices and totals; 22px for payment amounts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 1px 2px rgb(19 32 26 / 0.08), 0 10px 28px -6px rgb(19 32 26 / 0.22)",
+        "purpose": "Dialogs, popovers, tooltips, toasts, sign-in card, sticky inspector."
+      },
+      {
+        "name": "thumb",
+        "value": "0 1px 2px rgb(19 32 26 / 0.12)",
+        "purpose": "Selected option of a light segmented control."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px color-mix(in srgb, var(--op-brand) 22%, transparent)",
+        "purpose": "Fields, picker trigger and lines box on focus, with a brand border."
+      },
+      {
+        "name": "row-focus",
+        "value": "inset 0 2px 0 var(--op-brand), inset 0 -2px 0 var(--op-brand)",
+        "purpose": "Keyboard focus on an openable table row."
+      },
+      {
+        "name": "inset-hairline-dark",
+        "value": "inset 0 0 0 1px color-mix(in srgb, var(--op-rail-ink) 12%, transparent)",
+        "purpose": "Edge of the order strip on forest."
+      }
+    ],
+    "focus": [
+      {
+        "name": "outline",
+        "value": "2px solid var(--op-brand), offset 2px",
+        "purpose": "Default :focus-visible inside .op-root."
+      },
+      {
+        "name": "outline-on-dark",
+        "value": "2px solid var(--op-mint)",
+        "purpose": "Rail links, public header, order stepper, on-dark segments."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Every transition and entrance."
+      },
+      {
+        "name": "fast",
+        "value": "120ms",
+        "purpose": "Hover, colour, border, chevron and press transitions; popover drop."
+      },
+      {
+        "name": "base",
+        "value": "180ms",
+        "purpose": "Dialog rise (8px), toast enter (6px), drawer slide (-24px)."
+      },
+      {
+        "name": "press",
+        "value": "scale: 0.96",
+        "purpose": "Button :active."
+      },
+      {
+        "name": "part-flash",
+        "value": "600ms mint 45% to transparent",
+        "purpose": "Line anatomy part that a setting just changed; label stays bold mint as the static cue."
+      },
+      {
+        "name": "part-arrive",
+        "value": "500ms mint 30% to transparent",
+        "purpose": "Example line parts arriving; off under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 1ms",
+        "purpose": "prefers-reduced-motion inside .op-root."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "inspector-dock",
+        "value": "1201px (min)"
+      },
+      {
+        "name": "proxies-stack",
+        "value": "1100px"
+      },
+      {
+        "name": "billing-stack",
+        "value": "1000px"
+      },
+      {
+        "name": "rail-collapse",
+        "value": "960px"
+      },
+      {
+        "name": "site-nav",
+        "value": "760px"
+      },
+      {
+        "name": "table-stack",
+        "value": "720px"
+      },
+      {
+        "name": "sheet",
+        "value": "560px"
+      }
+    ],
+    "layout": {
+      "railWidth": "232px",
+      "consoleMaxWidth": "1320px",
+      "siteMaxWidth": "1200px",
+      "siteHeader": "64px",
+      "mobileBar": "56px",
+      "controlHeight": "40px",
+      "controlHeightSm": "32px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on light surfaces.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Buy traffic</button>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;font:600 14px/1.2 var(--op-sans);cursor:pointer;transition:background-color 120ms var(--op-ease),border-color 120ms var(--op-ease),scale 120ms var(--op-ease)}.ds-btn:active{scale:.96}.ds-btn:focus-visible{outline:2px solid var(--op-brand);outline-offset:2px}.ds-btn-primary{background:var(--op-brand);color:#fff}.ds-btn-primary:hover{background:var(--op-brand-strong)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions such as Copy all or Refresh.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Copy all</button>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;font:600 14px/1.2 var(--op-sans);cursor:pointer;transition:background-color 120ms var(--op-ease),border-color 120ms var(--op-ease),scale 120ms var(--op-ease)}.ds-btn:active{scale:.96}.ds-btn:focus-visible{outline:2px solid var(--op-brand);outline-offset:2px}.ds-btn-secondary{background:var(--op-panel);border-color:var(--op-line-strong);color:var(--op-ink)}.ds-btn-secondary:hover{background:var(--op-sunken)}"
+    },
+    {
+      "name": "Mint Button (on dark)",
+      "kind": "button",
+      "refersTo": "button-mint",
+      "description": "The primary action on forest surfaces, e.g. the order strip Buy.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn ds-btn-mint\">Buy 10 GB</button></div>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;font:600 14px/1.2 var(--op-sans);cursor:pointer;transition:background-color 120ms var(--op-ease),border-color 120ms var(--op-ease),scale 120ms var(--op-ease)}.ds-btn:active{scale:.96}.ds-btn:focus-visible{outline:2px solid var(--op-brand);outline-offset:2px}.ds-dark{background:var(--op-forest);padding:16px;border-radius:12px}.ds-btn-mint{background:var(--op-mint);color:var(--op-forest)}.ds-btn-mint:hover{background:var(--op-mint-pale)}.ds-btn-mint:focus-visible{outline-color:var(--op-mint)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labelled 40px input with note; brand border and halo on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Quantity</span><input class=\"ds-input\" value=\"10\"><span class=\"ds-field-note\">Lines to generate, up to 1000.</span></label>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-field{display:grid;gap:6px;font-family:var(--op-sans);max-width:280px}.ds-field-label{font-size:13px;font-weight:600;color:var(--op-ink)}.ds-field-note{font-size:12px;color:var(--op-ink-3)}.ds-input{min-height:40px;padding:0 12px;border:1px solid var(--op-line-strong);border-radius:8px;background:var(--op-panel);color:var(--op-ink);font:14px var(--op-sans);transition:border-color 120ms,box-shadow 120ms}.ds-input:hover{border-color:var(--op-ink-4)}.ds-input:focus-visible{outline:none;border-color:var(--op-brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--op-brand) 22%,transparent)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented",
+      "description": "Sunken track with a lifted white selected option.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-opt\" aria-checked=\"true\" role=\"radio\">Rotating</button><button class=\"ds-seg-opt\" aria-checked=\"false\" role=\"radio\">Sticky</button></div>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-seg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--op-sunken);font-family:var(--op-sans)}.ds-seg-opt{min-height:34px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--op-ink-3);font-size:13px;font-weight:600;cursor:pointer;transition:background-color 120ms,color 120ms}.ds-seg-opt:hover{color:var(--op-ink)}.ds-seg-opt[aria-checked=\"true\"]{background:var(--op-panel);color:var(--op-ink);box-shadow:0 1px 2px rgb(19 32 26 / 0.12)}.ds-seg-opt:focus-visible{outline:2px solid var(--op-brand);outline-offset:1px}"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "pill-ok",
+      "description": "State as icon plus label on its own tint.",
+      "html": "<span class=\"ds-pill ds-ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Completed</span> <span class=\"ds-pill ds-warn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>Needs review</span> <span class=\"ds-pill ds-bad\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>Failed</span>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 6px;border-radius:999px;font:600 12px var(--op-sans);white-space:nowrap}.ds-pill svg{width:13px;height:13px}.ds-ok{background:var(--op-ok-tint);color:var(--op-ok)}.ds-warn{background:var(--op-warn-tint);color:var(--op-warn)}.ds-bad{background:var(--op-bad-tint);color:var(--op-bad)}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Forest rail with mint-marked current page and amber review badge.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-link\" aria-current=\"page\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20\"/></svg>Proxies</a><a class=\"ds-rail-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18M7 16V9M12 16V5M17 16v-4\"/></svg>Usage</a><a class=\"ds-rail-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20\"/></svg>Top-ups<span class=\"ds-badge\">3</span></a></nav>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-rail{display:grid;gap:2px;width:232px;padding:8px 12px;background:var(--op-forest);font-family:var(--op-sans);font-size:14px}.ds-rail-link{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:8px;color:var(--op-rail-ink-2);font-weight:500;text-decoration:none;transition:background-color 120ms,color 120ms}.ds-rail-link svg{width:18px;height:18px}.ds-rail-link:hover{background:color-mix(in srgb,var(--op-rail-ink) 8%,transparent);color:var(--op-rail-ink)}.ds-rail-link[aria-current=\"page\"]{background:color-mix(in srgb,var(--op-mint) 18%,transparent);color:#fff;font-weight:600}.ds-rail-link[aria-current=\"page\"] svg{color:var(--op-mint)}.ds-rail-link:focus-visible{outline:2px solid var(--op-mint);outline-offset:-2px}.ds-badge{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:999px;background:#f2c768;color:#3d2a00;font-size:12px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Line Anatomy",
+      "kind": "custom",
+      "refersTo": "line-anatomy",
+      "description": "Signature: the first proxy line laid out part by part; a changed part flashes mint and keeps a bold mint label.",
+      "html": "<ol class=\"ds-anatomy\"><li class=\"ds-part\"><span class=\"ds-v\">proxy.example.com</span><span class=\"ds-l\">Host</span></li><li class=\"ds-j\">:</li><li class=\"ds-part\"><span class=\"ds-v\">1000</span><span class=\"ds-l\">Port</span></li><li class=\"ds-j\">:</li><li class=\"ds-part\"><span class=\"ds-v\">user_opproxy</span><span class=\"ds-l\">Login</span></li><li class=\"ds-j\">:</li><li class=\"ds-part\"><span class=\"ds-v\">k7Qp2xW9</span><span class=\"ds-l\">Password</span></li><li class=\"ds-j\">_</li><li class=\"ds-part ds-changed\"><span class=\"ds-v\">country-DE</span><span class=\"ds-l\">Country</span></li></ol>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-anatomy{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px;margin:0;padding:12px;list-style:none;border-radius:8px;background:var(--op-forest)}.ds-part{display:grid;gap:4px;padding:4px 6px;border-radius:6px}.ds-v{font:13px var(--op-mono);color:#f3f8f5;white-space:nowrap}.ds-l{font:500 12px var(--op-sans);color:var(--op-rail-ink-2)}.ds-j{padding-top:4px;font:13px var(--op-mono);color:color-mix(in srgb,var(--op-rail-ink-2) 70%,transparent)}.ds-changed{animation:ds-flash 600ms var(--op-ease)}.ds-changed .ds-l{color:var(--op-mint);font-weight:700}.ds-part:hover{background:color-mix(in srgb,var(--op-mint) 12%,transparent)}@keyframes ds-flash{from{background:color-mix(in srgb,var(--op-mint) 45%,transparent)}to{background:transparent}}@media (prefers-reduced-motion:reduce){.ds-changed{animation:none}}"
+    },
+    {
+      "name": "Order Strip",
+      "kind": "custom",
+      "refersTo": "order-strip",
+      "description": "Signature: GB amount, price per GB and total in one strip with the Buy button.",
+      "html": "<div class=\"ds-strip\"><label class=\"ds-amt\"><span>Traffic</span><span class=\"ds-step\"><input value=\"10\" inputmode=\"numeric\"><b>GB</b></span></label><dl class=\"ds-price\"><div><dt>Per GB</dt><dd>$1.80</dd></div><div><dt>Total</dt><dd>$18.00 <small>USDT</small></dd></div></dl><button class=\"ds-buy\">Buy 10 GB</button></div>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-strip{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(160px,1fr) auto;align-items:center;gap:16px 32px;padding:20px 24px;border-radius:16px;background:color-mix(in srgb,var(--op-forest) 93%,white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--op-rail-ink) 12%,transparent);font-family:var(--op-sans);color:var(--op-rail-ink)}.ds-amt{display:grid;gap:8px;font-size:13px;font-weight:600}.ds-step{position:relative}.ds-step input{width:100%;height:48px;padding:0 48px 0 16px;border:0;border-radius:8px;background:var(--op-forest);color:#fff;font:700 22px var(--op-mono);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--op-rail-ink) 18%,transparent)}.ds-step input:focus-visible{outline:2px solid var(--op-mint);outline-offset:2px}.ds-step b{position:absolute;right:16px;top:50%;translate:0 -50%;color:var(--op-rail-ink-2)}.ds-price{display:flex;gap:32px;margin:0}.ds-price dt{font-size:13px;font-weight:600;color:var(--op-rail-ink-2)}.ds-price dd{margin:0;font:700 28px/1.1 var(--op-mono);color:#fff;font-variant-numeric:tabular-nums}.ds-price small{font-size:13px;color:var(--op-rail-ink-2)}.ds-buy{min-height:52px;padding:0 24px;border:0;border-radius:8px;background:var(--op-mint);color:var(--op-forest);font:600 16px var(--op-sans);cursor:pointer;transition:background-color 120ms,scale 120ms}.ds-buy:hover{background:var(--op-mint-pale)}.ds-buy:active{scale:.96}.ds-buy:focus-visible{outline:2px solid var(--op-mint);outline-offset:2px}"
+    },
+    {
+      "name": "Docked Inspector",
+      "kind": "card",
+      "refersTo": "inspector",
+      "description": "Signature: a detail panel docked beside the queue, with the selected row tinted mint.",
+      "html": "<div class=\"ds-dock\"><table class=\"ds-t\"><thead><tr><th>Customer</th><th>Amount</th></tr></thead><tbody><tr class=\"ds-sel\" tabindex=\"0\"><td>buyer@example.com</td><td>18.0042</td></tr><tr tabindex=\"0\"><td>other@example.com</td><td>9.0017</td></tr></tbody></table><aside class=\"ds-insp\"><header><h2>Payment review</h2><button aria-label=\"Close\">&times;</button></header><div class=\"ds-insp-body\"><dl><dt>Amount</dt><dd>18.0042 USDT</dd><dt>Status</dt><dd>Needs review</dd></dl></div></aside></div>",
+      "css": ":host{--op-brand:#245d49;--op-brand-strong:#1d4d3d;--op-mint:#7fc9ad;--op-mint-pale:#cee5d4;--op-forest:#18362d;--op-ground:#f5f6f3;--op-panel:#fff;--op-sunken:#eef1ec;--op-line:#e0e5de;--op-line-strong:#c6cec5;--op-ink:#13201a;--op-ink-2:#33423b;--op-ink-3:#56655d;--op-ink-4:#627069;--op-rail-ink:#e6efe9;--op-rail-ink-2:#b4cbc0;--op-ok:#1c6a4e;--op-ok-tint:#e2f2e9;--op-warn:#8a5800;--op-warn-tint:#fbefd4;--op-bad:#b3261e;--op-bad-tint:#fdeae7;--op-sans:Montserrat,system-ui,sans-serif;--op-mono:\"Source Code Pro\",ui-monospace,monospace;--op-ease:cubic-bezier(0.2,0,0,1);--op-float:0 1px 2px rgb(19 32 26 / 0.08),0 10px 28px -6px rgb(19 32 26 / 0.22)}.ds-dock{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start;padding:16px;background:var(--op-ground);font:14px var(--op-sans);color:var(--op-ink-2)}.ds-t{width:100%;border-collapse:separate;border-spacing:0;background:var(--op-panel);border:1px solid var(--op-line);border-radius:12px;font-size:13px;font-variant-numeric:tabular-nums}.ds-t th{height:34px;padding:0 12px;text-align:left;font-size:12px;font-weight:600;color:var(--op-ink-3);border-bottom:1px solid var(--op-line)}.ds-t td{padding:9px 12px;border-bottom:1px solid var(--op-line)}.ds-t tbody tr{cursor:pointer}.ds-t tbody tr:hover td{background:color-mix(in srgb,var(--op-mint) 10%,var(--op-panel))}.ds-t tbody tr:focus-visible{outline:none}.ds-t tbody tr:focus-visible td{background:color-mix(in srgb,var(--op-mint) 18%,var(--op-panel));box-shadow:inset 0 2px 0 var(--op-brand),inset 0 -2px 0 var(--op-brand)}.ds-sel td{background:color-mix(in srgb,var(--op-mint) 22%,var(--op-panel))}.ds-insp{border:1px solid var(--op-line);border-radius:12px;background:var(--op-panel);box-shadow:var(--op-float);overflow:hidden}.ds-insp header{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 12px 12px 16px;border-bottom:1px solid var(--op-line)}.ds-insp h2{margin:0;font-size:16px;font-weight:700;color:var(--op-ink)}.ds-insp button{border:0;background:none;border-radius:8px;width:32px;height:32px;cursor:pointer;color:var(--op-ink-2)}.ds-insp button:hover{background:var(--op-sunken)}.ds-insp-body{padding:16px}.ds-insp dl{display:grid;gap:2px;margin:0}.ds-insp dt{font-size:12px;font-weight:600;color:var(--op-ink-3)}.ds-insp dd{margin:0 0 8px;font-weight:600;color:var(--op-ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Line",
+    "overview": "The proxy line is the product, so the system is built to make one line legible part by part. Every surface shares one shell: a dark forest rail (or header) holds identity and navigation, and a bright warm-neutral work area holds flat white panels separated by hairlines. The line itself always appears on forest, set in Source Code Pro, with each part labelled underneath. The customer app, the operator console and the public site are three densities of the same developer console, not three brands.\n\nDensity is high and calm. Interface text is 14px Montserrat, tables run 34px headers and tight rows with tabular numerals, controls are 40px tall (32px small, with an invisible 40px hit area). Colour carries meaning, not decoration: green is for actions, selection and emphasis; amber means something waits for a person; red means destructive or failed. Mint is the only accent on dark surfaces. Depth comes from tone and hairlines; only things that float get a shadow.\n\nThe palette is whitelabel. Five brand values (brand, brand-strong, mint, mint-pale, forest) are deployment-configurable through `NEXT_PUBLIC_BRAND_*`, validated as six-digit hex in `frontend/src/lib/brand.ts` and injected over the `--op-*` defaults by the root layout. Every token below records the shipped default. The system must not resemble Supproxy, the product it was cloned from: no top-navbar customer area, stacked credential cards, gradient sidebar, gradient hero banners, stat-box rows or slide-over user aside.",
+    "keyCharacteristics": [
+      "One shared shell: 232px forest rail plus a warm-neutral work area; on public pages, a forest header that the first band continues.",
+      "Flat white panels with 1px hairlines, never nested, never shadowed at rest.",
+      "Monospace only for data: lines, hosts, keys, codes, amounts.",
+      "State colour is always text on its own tint, with an icon and a label.",
+      "Brand colours are five runtime variables; components never hardcode them.",
+      "Motion is short (120ms / 180ms) on one ease-out curve, with a single 600ms mint flash reserved for \"this part just changed\"."
+    ],
+    "rules": [
+      {
+        "name": "The Whitelabel Rule",
+        "body": "Brand, brand-strong, mint, mint-pale and forest are read only through `--op-brand`, `--op-brand-strong`, `--op-mint`, `--op-mint-pale` and `--op-forest`; a component that writes their hex breaks every deployment that recolours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Meaning-Only State Rule",
+        "body": "Amber means \"needs a person\", red means \"destructive or failed\", green means \"done or go\". State colour never decorates, and it always appears as text on its own tint with an icon and a label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mint-On-Dark Rule",
+        "body": "On forest surfaces mint is the single accent; brand green is not used on dark, and no second accent is introduced.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Data Rule",
+        "body": "Source Code Pro is used only for values a person copies or compares: lines, hosts, ports, keys, codes, prices and amounts. Labels, headings and prose stay in Montserrat.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "body": "Every table, balance, count, price and timer uses tabular numerals so columns and live-updating values never jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase labels and no positive letter-spacing on prose; headings tighten (-0.01em to -0.03em) as they grow.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Nested-Panel Rule",
+        "body": "A panel is a flat white region with a hairline and is never placed inside another panel; inner grouping uses a hairline-topped section, a sunken well or spacing.",
+        "section": "layout"
+      },
+      {
+        "name": "The Phone-Width Rule",
+        "body": "Everything works at 390px: dense tables collapse into rows of label (112px) and value, two-column pairs become one column, and footers of dialogs stretch their buttons.",
+        "section": "layout"
+      },
+      {
+        "name": "The Float-Only Shadow Rule",
+        "body": "Panels at rest use hairlines, never shadows; a shadow means the element is above the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Corner Rule",
+        "body": "An inner radius is the outer radius minus the padding between them; never put an 8px control inside an 8px container.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** read brand colours only through the five `--op-*` brand variables so `NEXT_PUBLIC_BRAND_*` can recolour the product.",
+      "**Do** put every proxy line, host, key, code and amount in Source Code Pro with tabular numerals.",
+      "**Do** show state as an icon plus a label on its own tint (ok, warn, bad, info).",
+      "**Do** nest corners by rule: 6px parts inside 8px controls inside 12px panels.",
+      "**Do** keep controls 40px tall in dense UI and give 32px controls an invisible 40px target.",
+      "**Do** separate panels and rows with 1px hairlines, and keep shadows for dialogs, popovers, tooltips, toasts and the inspector.",
+      "**Do** keep a changed state visible without motion (the bold mint label), and respect reduced motion.",
+      "**Do** keep the queue in view while deciding: open details in the docked inspector, not over the list."
+    ],
+    "donts": [
+      "**Don't** nest a panel inside a panel or give a resting panel a shadow.",
+      "**Don't** use brand green on forest surfaces; mint is the only accent there.",
+      "**Don't** use amber or red for emphasis; amber is \"waiting for a person\", red is \"destructive or failed\".",
+      "**Don't** use decorative gradients, glass or glow; the only gradients in the build are the skeleton shimmer and chart gridlines.",
+      "**Don't** set labels in uppercase or with positive letter-spacing.",
+      "**Don't** expose provider names, hosts or identifiers in any visible copy, example or metadata.",
+      "**Don't** rebuild Supproxy's patterns: a top-navbar customer area, stacked credential cards, a gradient sidebar or hero banner, stat-box rows over tables, or a slide-over user aside."
+    ]
+  }
+}

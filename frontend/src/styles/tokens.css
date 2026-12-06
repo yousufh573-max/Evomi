@@ -1,0 +1,204 @@
+/* Console design tokens and base styles. Every name here starts with --op- so it cannot collide with the
+   older global stylesheet while pages move over. Brand colours are overridden at runtime by the root layout. */
+
+:root {
+  /* Brand (overridden from NEXT_PUBLIC_BRAND_* in app/layout.tsx) */
+  --op-brand: #19754e;
+  --op-brand-strong: #115e3e;
+  --op-mint: #70e4b8;
+  --op-mint-pale: #cdf6e4;
+  --op-forest: #0e3626;
+
+  /* Work area */
+  --op-ground: #f3f6f2;
+  --op-panel: #ffffff;
+  --op-sunken: #eaf0eb;
+  --op-line: #e1e8e2;
+  --op-line-strong: #c2ccc4;
+  --op-ink: #12201a;
+  --op-ink-2: #33423b;
+  --op-ink-3: #56655d;
+  --op-ink-4: #627069;
+
+  /* Rail (dark forest) */
+  --op-rail: var(--op-forest);
+  /* Lifted toward the accent rather than white, so raised forest stays green instead of turning grey. */
+  --op-rail-raise: color-mix(in srgb, var(--op-forest) 88%, var(--op-mint));
+  --op-rail-ink: #e7f4ee;
+  --op-rail-ink-2: #add1c1;
+  --op-rail-active: color-mix(in srgb, var(--op-mint) 18%, transparent);
+
+  /* States: text colour on its own tint */
+  --op-ok: #1c6a4e;
+  --op-ok-tint: #e2f2e9;
+  --op-warn: #8a5800;
+  --op-warn-tint: #fbefd4;
+  --op-bad: #b3261e;
+  --op-bad-strong: #8f1d17;
+  --op-bad-tint: #fdeae7;
+  --op-info: #20577c;
+  --op-info-tint: #e5eff6;
+  /* On the dark forest: line text, the amber "waiting" count, and the toast error icon. */
+  --op-line-ink: #f1f9f5;
+  --op-rail-amber: #f2c768;
+  --op-rail-amber-ink: #3d2a00;
+  --op-rail-bad: #ffb4a8;
+
+  /* Type */
+  --op-sans: var(--font-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  --op-mono: var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  --op-t-xs: 0.75rem;   /* 12 */
+  --op-t-sm: 0.8125rem; /* 13 */
+  --op-t-md: 0.875rem;  /* 14 base in the console */
+  --op-t-lg: 1rem;      /* 16 */
+  --op-t-xl: 1.125rem;  /* 18 */
+  --op-t-2xl: 1.375rem; /* 22 */
+  --op-t-3xl: 1.75rem;  /* 28 */
+  --op-t-4xl: 2.25rem;  /* 36 */
+
+  /* Space (4 px steps) */
+  --op-s-1: 4px;
+  --op-s-2: 8px;
+  --op-s-3: 12px;
+  --op-s-4: 16px;
+  --op-s-5: 20px;
+  --op-s-6: 24px;
+  --op-s-8: 32px;
+  --op-s-10: 40px;
+  --op-s-14: 56px;
+  --op-s-16: 64px;
+  --op-s-20: 80px;
+  --op-s-24: 96px;
+
+  /* Shape: controls sit inside panels with 4 px or more of padding, so panel = control + 4 */
+  --op-r-control: 10px;
+  --op-r-panel: 14px;
+  --op-r-feature: 20px;
+  --op-r-pill: 999px;
+  --op-control-h: 40px;
+  --op-control-h-sm: 32px;
+
+  /* Elevation: only things that float get a shadow; panels use hairlines */
+  /* Flat design: floating layers (menus, dialogs, toasts) get a hairline outline, never a drop shadow. */
+  --op-float: 0 0 0 1px var(--op-line-strong);
+  --op-overlay: rgb(12 24 19 / 0.48);
+
+  /* Motion */
+  --op-ease: cubic-bezier(0.2, 0, 0, 1);
+  --op-fast: 120ms;
+  --op-base: 180ms;
+
+  --op-rail-w: 232px;
+}
+
+/* Touch screens and phones: small controls grow to a full 40 px so every button, select and pager is an easy tap. */
+@media (pointer: coarse), (max-width: 560px) {
+  :root {
+    --op-control-h-sm: 40px;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* iOS Safari zooms into any field whose text is under 16 px; touch screens get 16 px fields so focusing never zooms the page. */
+@media (pointer: coarse), (max-width: 560px) {
+  .op-root :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+
+.op-root :is(a, button, label, summary) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--op-mint-pale);
+  color: var(--op-ink);
+}
+
+/* Shared helpers for the console and site (scoped by class so older pages are untouched). */
+.op-root {
+  font-family: var(--op-sans);
+  font-size: var(--op-t-md);
+  line-height: 1.5;
+  color: var(--op-ink-2);
+  background: var(--op-ground);
+  caret-color: var(--op-brand);
+  scrollbar-color: var(--op-line-strong) transparent;
+}
+
+.op-root :where(h1, h2, h3, h4) {
+  color: var(--op-ink);
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.op-root :where(p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.op-root :where(a) {
+  color: var(--op-brand);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.op-root :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.op-root :where(:focus-visible) {
+  outline: 2px solid var(--op-brand);
+  outline-offset: 2px;
+}
+
+.op-root :where(code, kbd, samp, .op-mono) {
+  font-family: var(--op-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.op-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.op-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-root *,
+  .op-root *::before,
+  .op-root *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* An open modal freezes the page behind it. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.op-root svg.lucide {
+  stroke-width: 1.75;
+}

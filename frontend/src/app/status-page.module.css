@@ -1,0 +1,116 @@
+/* The 404 and the global error page: a plain neutral screen with the mark, a short message and the way out. */
+.page {
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: var(--op-s-10) var(--op-s-4);
+  background: var(--op-ground);
+}
+
+.inner {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: var(--op-s-4);
+  border-radius: var(--op-r-control);
+  color: var(--op-ink);
+  font-size: var(--op-t-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.code {
+  color: var(--op-brand);
+  font-family: var(--op-mono);
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.title {
+  font-size: clamp(1.5rem, 4vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 52ch;
+  color: var(--op-ink-2);
+  font-size: var(--op-t-lg);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-3);
+  margin-top: var(--op-s-4);
+}
+
+.message {
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  color: var(--op-warn);
+}
+
+/* Full-page links out of the error page (a reload is safer than a client-side move here), styled as buttons. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--op-control-h);
+  padding: 0 var(--op-s-4);
+  border: 1px solid var(--op-line-strong);
+  border-radius: var(--op-r-control);
+  background: var(--op-panel);
+  color: var(--op-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition-property: background-color, border-color;
+  transition-duration: var(--op-fast);
+}
+
+.backLink:hover {
+  background: var(--op-sunken);
+}
+
+.primaryLink {
+  border-color: transparent;
+  background: var(--op-brand);
+  color: #fff;
+}
+
+.primaryLink:hover {
+  background: var(--op-brand-strong);
+}
+
+/* Placeholder lines while the error page checks whether purchases are paused. */
+.waiting {
+  display: grid;
+  gap: var(--op-s-3);
+}
+
+@media (max-width: 480px) {
+  .actions > :is(a, button) {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+}

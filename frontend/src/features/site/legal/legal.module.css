@@ -1,0 +1,159 @@
+/* Legal pages: a reading column with a sticky list of sections beside it on wide screens. */
+.page {
+  width: min(1080px, 100% - 32px);
+  margin: 0 auto;
+  padding: var(--op-s-14) 0 var(--op-s-20);
+}
+
+.top {
+  display: grid;
+  gap: var(--op-s-4);
+  max-width: 68ch;
+  padding-bottom: var(--op-s-8);
+  border-bottom: 1px solid var(--op-line);
+}
+
+.title {
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.lede {
+  color: var(--op-ink-2);
+  font-size: var(--op-t-lg);
+  line-height: 1.6;
+}
+
+.updated {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 68ch);
+  gap: var(--op-s-14);
+  align-items: start;
+  padding-top: var(--op-s-8);
+}
+
+/* Sticks below the 64 px site header. */
+.toc {
+  position: sticky;
+  top: calc(64px + var(--op-s-6));
+  display: grid;
+  gap: var(--op-s-2);
+}
+
+.tocTitle {
+  color: var(--op-ink);
+  font-size: var(--op-t-sm);
+  font-weight: 700;
+}
+
+.tocList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.tocList a {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-2);
+  min-height: 40px;
+  padding: 0 var(--op-s-2);
+  margin-left: calc(-1 * var(--op-s-2));
+  border-radius: var(--op-r-control);
+  color: var(--op-ink-2);
+  font-size: var(--op-t-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition-property: background-color, color;
+  transition-duration: var(--op-fast);
+}
+
+.tocList a::before {
+  counter-increment: toc;
+  content: counter(toc);
+  min-width: 2ch;
+  color: var(--op-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.tocList a:hover {
+  background: var(--op-sunken);
+  color: var(--op-ink);
+}
+
+.article {
+  display: grid;
+  gap: var(--op-s-10);
+  color: var(--op-ink-2);
+  font-size: var(--op-t-lg);
+  line-height: 1.7;
+}
+
+.section {
+  display: grid;
+  gap: var(--op-s-3);
+  scroll-margin-top: calc(64px + var(--op-s-6));
+}
+
+.section h2 {
+  font-size: var(--op-t-2xl);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.section ul {
+  display: grid;
+  gap: var(--op-s-2);
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.section li::marker {
+  color: var(--op-brand);
+}
+
+.section strong {
+  color: var(--op-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: var(--op-s-10);
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--op-s-8);
+  }
+
+  .toc {
+    position: static;
+    padding: var(--op-s-4) var(--op-s-4) var(--op-s-2);
+    border-radius: var(--op-r-panel);
+    background: var(--op-panel);
+  }
+
+  .tocList {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .tocList a {
+    min-height: 44px;
+  }
+
+  .article {
+    gap: var(--op-s-8);
+  }
+}

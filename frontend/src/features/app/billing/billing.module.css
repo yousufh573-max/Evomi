@@ -1,0 +1,520 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--op-s-5);
+}
+
+/* Header: where you are and what this page does, on the brand green. */
+.hero {
+  display: grid;
+  gap: var(--op-s-2);
+  padding: var(--op-s-6) var(--op-s-8) var(--op-s-8);
+  border-radius: var(--op-r-panel);
+  background: #1a4b37;
+  color: var(--op-rail-ink);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin-bottom: var(--op-s-3);
+  color: var(--op-rail-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--op-mint);
+}
+
+.heroTitle {
+  color: #fff;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  border: 0;
+}
+
+.heroText {
+  max-width: 60ch;
+  color: var(--op-rail-ink-2);
+  font-size: var(--op-t-lg);
+}
+
+/* Support strip under the header. */
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--op-s-3) var(--op-s-6);
+  padding: var(--op-s-5) var(--op-s-6);
+  border-radius: var(--op-r-panel);
+  background: var(--op-mint-pale);
+}
+
+.help strong {
+  color: var(--op-ink);
+  font-size: var(--op-t-lg);
+}
+
+.help p {
+  max-width: 75ch;
+  color: var(--op-ink-2);
+}
+
+.helpButton {
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* The two ways to add traffic. */
+.card {
+  display: grid;
+  gap: var(--op-s-3);
+  padding: var(--op-s-6);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-panel);
+  background: var(--op-panel);
+}
+
+.payCard {
+  background: color-mix(in srgb, var(--op-mint-pale) 45%, var(--op-panel));
+}
+
+.eyebrow {
+  color: var(--op-brand);
+  font-size: var(--op-t-sm);
+  font-weight: 700;
+}
+
+.cardTitle {
+  color: var(--op-ink);
+  font-size: var(--op-t-xl);
+  font-weight: 600;
+  border: 0;
+}
+
+.cardTitleLarge {
+  color: var(--op-ink);
+  font-size: var(--op-t-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+  border: 0;
+}
+
+.cardText {
+  margin-bottom: var(--op-s-2);
+  color: var(--op-ink-3);
+}
+
+.amountLabel {
+  color: var(--op-ink);
+  font-weight: 600;
+}
+
+/* Confirmation after a recharge code is redeemed. */
+.added {
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--op-s-8) var(--op-s-6) var(--op-s-6);
+  border: 0;
+  border-radius: 16px;
+  background: var(--op-panel);
+  color: var(--op-ink-2);
+  box-shadow: var(--op-float);
+  text-align: center;
+}
+
+.added[open] {
+  display: grid;
+  justify-items: center;
+  gap: var(--op-s-3);
+  animation: addedIn var(--op-base) var(--op-ease);
+}
+
+.added::backdrop {
+  background: var(--op-overlay);
+}
+
+@keyframes addedIn {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.addedMark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--op-mint-pale);
+  color: var(--op-brand-strong);
+}
+
+.addedTitle {
+  color: var(--op-ink);
+  font-size: var(--op-t-2xl);
+  font-weight: 600;
+  border: 0;
+}
+
+.addedText {
+  max-width: 34ch;
+  margin-bottom: var(--op-s-2);
+}
+
+.added button {
+  min-width: 120px;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Order form */
+.order,
+.redeem {
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+.amountRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--op-s-4);
+}
+
+.amountRow .amountInput {
+  width: 150px;
+}
+
+.amountInput {
+  position: relative;
+}
+
+.amountInput input {
+  padding-right: 44px;
+  font-size: var(--op-t-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.amountInput span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--op-ink-3);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 22px;
+}
+
+.preset {
+  min-height: 32px;
+  padding: 0 var(--op-s-3);
+  border: 1px solid var(--op-line-strong);
+  border-radius: var(--op-r-pill);
+  background: var(--op-panel);
+  color: var(--op-ink-2);
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--op-fast);
+}
+
+.preset:hover {
+  border-color: var(--op-ink-4);
+  color: var(--op-ink);
+}
+
+.preset[aria-pressed='true'] {
+  border-color: var(--op-brand);
+  background: var(--op-brand);
+  color: #fff;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--op-brand);
+}
+
+.couponRow {
+  display: flex;
+  gap: var(--op-s-2);
+}
+
+.bill {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: var(--op-s-3) var(--op-s-4);
+  border-radius: var(--op-r-control);
+  background: var(--op-sunken);
+  font-variant-numeric: tabular-nums;
+}
+
+.bill div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--op-s-3);
+}
+
+.bill dt {
+  color: var(--op-ink-3);
+}
+
+.bill dd {
+  margin: 0;
+  font-family: var(--op-mono);
+  color: var(--op-ink);
+  font-weight: 600;
+}
+
+.discount dd {
+  color: var(--op-ok);
+}
+
+.billTotal {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--op-line-strong);
+}
+
+.billTotal dt,
+.billTotal dd {
+  color: var(--op-ink);
+  font-size: var(--op-t-lg);
+  font-weight: 700;
+}
+
+.billTotal small {
+  font-size: var(--op-t-xs);
+  color: var(--op-ink-3);
+}
+
+.small {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+}
+
+/* Payment in progress */
+.progress {
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--op-s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-2);
+  padding: var(--op-s-2) var(--op-s-3);
+  border-radius: var(--op-r-control);
+  background: var(--op-sunken);
+  color: var(--op-ink-3);
+  font-size: var(--op-t-sm);
+  font-weight: 600;
+}
+
+.step[data-state='now'] {
+  background: color-mix(in srgb, var(--op-mint) 30%, var(--op-panel));
+  color: var(--op-ink);
+}
+
+.step[data-state='done'] {
+  color: var(--op-ok);
+}
+
+.stepMark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--op-panel);
+  font-size: var(--op-t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.step[data-state='now'] .stepMark {
+  background: var(--op-brand);
+  color: #fff;
+}
+
+.step[data-state='done'] .stepMark {
+  background: var(--op-ok);
+  color: #fff;
+}
+
+.statusBlock {
+  display: grid;
+  gap: 4px;
+}
+
+.statusTitle {
+  font-size: var(--op-t-xl);
+  font-weight: 700;
+}
+
+.bengali {
+  padding: var(--op-s-3) var(--op-s-4);
+  border-radius: var(--op-r-control);
+  background: var(--op-warn-tint);
+  color: var(--op-warn);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.payTo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--op-s-3);
+}
+
+.payValue {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: var(--op-s-3) var(--op-s-4);
+  border: 1px solid var(--op-line);
+  border-radius: var(--op-r-panel);
+}
+
+.payValue > span {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+}
+
+.amount {
+  font-family: var(--op-mono);
+  font-size: var(--op-t-2xl);
+  color: var(--op-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.amount small {
+  font-size: var(--op-t-sm);
+  color: var(--op-ink-3);
+}
+
+.payId {
+  font-family: var(--op-mono);
+  font-size: var(--op-t-lg);
+  color: var(--op-ink);
+  word-break: break-all;
+}
+
+.timer {
+  color: var(--op-ink-2);
+}
+
+.timer strong {
+  margin-left: 6px;
+  color: var(--op-ink);
+  font-size: var(--op-t-lg);
+}
+
+.actions,
+.leave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--op-s-2);
+}
+
+.leave:empty {
+  display: none;
+}
+
+.checking,
+.working {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--op-s-2);
+  color: var(--op-ink-2);
+}
+
+.spin {
+  flex: none;
+  margin-top: 2px;
+  color: var(--op-brand);
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.proof {
+  display: grid;
+  gap: var(--op-s-4);
+}
+
+@media (max-width: 560px) {
+  .amountRow,
+  .payTo {
+    grid-template-columns: 1fr;
+  }
+
+  .presets {
+    padding-bottom: 0;
+  }
+
+  .preset {
+    min-height: 40px;
+    padding: 0 var(--op-s-4);
+  }
+
+  .range {
+    height: 32px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: var(--op-s-5);
+  }
+
+  .help,
+  .card {
+    padding: var(--op-s-4);
+  }
+
+  .helpButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

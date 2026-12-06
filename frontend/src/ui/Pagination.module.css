@@ -1,0 +1,27 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--op-s-3);
+  padding: var(--op-s-3) var(--op-s-4);
+  border-top: 1px solid var(--op-line);
+  font-size: var(--op-t-sm);
+  color: var(--op-ink-3);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--op-s-2);
+}
+
+.size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--op-s-2);
+}
+
+.size select {
+  width: auto;
+}

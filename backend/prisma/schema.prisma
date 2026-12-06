@@ -1,0 +1,434 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TransactionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+  PROCESSING
+  REVIEW_REQUIRED
+  FAILED
+}
+
+enum AuthActivityEvent {
+  REGISTER
+  LOGIN
+}
+
+enum AuthActivityOutcome {
+  SUCCESS
+  INVALID_CREDENTIALS
+  RATE_LIMITED
+  ROLE_DENIED
+}
+
+enum AuthActivitySurface {
+  CUSTOMER
+  ADMIN
+}
+
+enum ProviderActionStatus {
+  PENDING
+  APPLIED
+  UNKNOWN
+  NOT_APPLIED
+}
+
+enum ProviderActionKind {
+  BALANCE_ADD
+  BALANCE_REMOVE
+  KEY_RESET
+}
+
+enum CouponUsageStatus {
+  RESERVED
+  CONSUMED
+  RELEASED
+}
+
+// A claimed code's progress lives on its transaction; the code only records whether it can still be used.
+enum CdkCodeStatus {
+  ACTIVE
+  CLAIMED
+  DISABLED
+}
+
+// A Binance Pay order's progress. The transaction it belongs to records the credit.
+enum BinancePaymentStatus {
+  AWAITING_PAYMENT
+  CHECKING
+  PROOF_REQUIRED
+  REVIEW_REQUIRED
+  PAID
+  EXPIRED
+  CANCELLED
+  REJECTED
+}
+
+enum BinancePaymentProofType {
+  TRANSACTION_ID
+  SCREENSHOT
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum ProvisionStatus {
+  PENDING
+  APPLIED
+  UNKNOWN
+}
+
+model User {
+  id               String            @id @default(cuid())
+  email            String            @unique
+  passwordHash     String
+  fullName         String?
+  role             Role              @default(USER)
+  tokenVersion     Int               @default(0)
+  provider         ProviderAccount?
+  sessions         Session[]
+  transactions     Transaction[]
+  auditLogs        AuditLog[]
+  providerActions  ProviderAction[]
+  provisionAttempt ProvisionAttempt?
+  authActivity     AuthActivity[]
+  couponUsages     CouponUsage[]
+  cdkRedemptions   CdkCode[]
+  binancePayments  BinancePayment[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model ProviderAccount {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  username      String    @unique
+  proxyKey      String // AES-256-GCM ciphertext; key supplied by PROXY_KEY_ENCRYPTION_KEY.
+  residentialMb Int       @default(0)
+  version       Int       @default(0)
+  lastSyncAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model ProviderAction {
+  id              String               @id @default(cuid())
+  idempotencyKey  String               @unique
+  userId          String
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind            ProviderActionKind   @default(BALANCE_ADD)
+  amountMb        Int
+  balanceBeforeMb Int
+  status          ProviderActionStatus @default(PENDING)
+  balanceMb       Int?
+  // The paid transaction this write fulfils, when it came from one.
+  transactionId   String?
+  transaction     Transaction?         @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  // Reconciliation: when the worker next looks at an unresolved write, and what it found.
+  nextCheckAt     DateTime?
+  checkAttempts   Int                  @default(0)
+  evidence        Json?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, nextCheckAt])
+  @@index([transactionId])
+}
+
+model ProviderWriteLock {
+  userId   String @id
+  actionId String @unique
+}
+
+model ProvisionAttempt {
+  userId        String          @id
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  username      String          @unique
+  status        ProvisionStatus @default(PENDING)
+  nextCheckAt   DateTime?
+  checkAttempts Int             @default(0)
+  evidence      Json?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([status, nextCheckAt])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash    String   @unique
+  // The user's tokenVersion when the session began; a password reset raises it and ends the session.
+  tokenVersion Int      @default(0)
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+model Transaction {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amountGb        Int
+  method          String            @default("manual")
+  status          TransactionStatus @default(PENDING)
+  note            String?
+  proofReference  String?
+  adminNotes      String?
+  // Why fulfilment stopped: ACCOUNT_PROVISIONING, TRAFFIC_ALLOCATION, or PROVIDER_UNAVAILABLE.
+  failureCategory String?
+  approvedById    String?
+  approvedAt      DateTime?
+  balanceBeforeMb Int?
+  balanceAfterMb  Int?
+  // Each fulfilment attempt uses its own provider idempotency key.
+  fulfilAttempts  Int               @default(0)
+  providerActions ProviderAction[]
+  couponUsage     CouponUsage?
+  cdkCode         CdkCode?
+  binancePayment  BinancePayment?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, updatedAt])
+}
+
+model AuthActivity {
+  id               String              @id @default(cuid())
+  userId           String?
+  user             User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  // Keyed hash of the normalized email: matches repeat attempts without storing the address.
+  emailFingerprint String
+  event            AuthActivityEvent
+  outcome          AuthActivityOutcome
+  surface          AuthActivitySurface
+  ipAddress        String
+  userAgent        String?
+  timezone         String?
+  createdAt        DateTime            @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PlatformSettings {
+  id                  Int      @id @default(1)
+  websiteMaintenance  Boolean  @default(false)
+  rechargeMaintenance Boolean  @default(false)
+  updatedAt           DateTime @updatedAt
+}
+
+model AuthThrottle {
+  key      String   @id
+  attempts Int      @default(0)
+  resetAt  DateTime
+}
+
+model Coupon {
+  id               String        @id @default(cuid())
+  code             String        @unique
+  label            String?
+  discountPercent  Int
+  minimumRateCents Int
+  minTrafficGb     Int           @default(1)
+  maxTrafficGb     Int           @default(100)
+  startsAt         DateTime?
+  endsAt           DateTime?
+  maxUses          Int?
+  perUserLimit     Int           @default(1)
+  enabled          Boolean       @default(true)
+  // Every reservation bumps this row first, so concurrent reservations count usage one at a time.
+  version          Int           @default(0)
+  createdById      String?
+  disabledById     String?
+  disabledAt       DateTime?
+  usages           CouponUsage[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([createdAt])
+}
+
+model CouponUsage {
+  id                  String            @id @default(cuid())
+  couponId            String
+  coupon              Coupon            @relation(fields: [couponId], references: [id], onDelete: Restrict)
+  userId              String
+  // Restrict: deleting a customer must never free the coupon uses they paid with.
+  user                User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  // One coupon per payment.
+  transactionId       String            @unique
+  transaction         Transaction       @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  status              CouponUsageStatus @default(RESERVED)
+  // Price snapshot at reservation, in US cents.
+  amountGb            Int
+  listAmountCents     Int
+  discountAmountCents Int
+  payableAmountCents  Int
+  reservedAt          DateTime          @default(now())
+  consumedAt          DateTime?
+  releasedAt          DateTime?
+
+  @@index([couponId, status])
+  @@index([couponId, userId, status])
+  @@index([userId, reservedAt])
+}
+
+model CdkBatch {
+  id          String    @id @default(cuid())
+  amountGb    Int
+  label       String?
+  expiresAt   DateTime?
+  createdById String?
+  codes       CdkCode[]
+  createdAt   DateTime  @default(now())
+
+  @@index([createdAt])
+}
+
+model CdkCode {
+  id            String        @id @default(cuid())
+  batchId       String
+  batch         CdkBatch      @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  // AES-256-GCM ciphertext under a key derived from PROXY_KEY_ENCRYPTION_KEY.
+  codeEncrypted String
+  // Keyed hash of the normalized code, for redemption lookups without decrypting every row.
+  codeLookup    String        @unique
+  codeSuffix    String
+  // Copied from the batch so status filters need no join.
+  expiresAt     DateTime?
+  status        CdkCodeStatus @default(ACTIVE)
+  redeemerId    String?
+  redeemer      User?         @relation(fields: [redeemerId], references: [id], onDelete: SetNull)
+  transactionId String?       @unique
+  transaction   Transaction?  @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  redeemedAt    DateTime?
+  disabledAt    DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([batchId, status])
+  @@index([status, expiresAt])
+  @@index([codeSuffix])
+  @@index([redeemerId])
+}
+
+// Operator settings for Binance Pay. The API key must be read-only; it is checked when saved.
+model BinanceSettings {
+  id                 Int      @id @default(1)
+  enabled            Boolean  @default(false)
+  payId              String?
+  // AES-256-GCM ciphertext under a key derived from PROXY_KEY_ENCRYPTION_KEY.
+  apiKeyEncrypted    String?
+  apiSecretEncrypted String?
+  // Payment creation and settings changes both bump this row first, so they never interleave.
+  version            Int      @default(0)
+  updatedById        String?
+  updatedAt          DateTime @updatedAt
+}
+
+model BinancePayment {
+  id                     String                   @id @default(cuid())
+  transactionId          String                   @unique
+  transaction            Transaction              @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  userId                 String
+  // Restrict: payment records outlive any attempt to delete the customer.
+  user                   User                     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  // Price snapshot in US cents; the exact amount to send is in thousandths of a USDT.
+  listAmountCents        Int
+  discountAmountCents    Int                      @default(0)
+  payableAmountCents     Int
+  expectedAmountMills    Int
+  couponCodeSnapshot     String?
+  couponDiscountPercent  Int?
+  couponMinimumRateCents Int?
+  payId                  String
+  status                 BinancePaymentStatus     @default(AWAITING_PAYMENT)
+  paidAmount             String?
+  providerTransactionId  String?                  @unique
+  // Set while the payment can still be paid: one open payment per customer, one per exact amount.
+  activeUserKey          String?                  @unique
+  activeAmountKey        Int?                     @unique
+  expiresAt              DateTime
+  checkAttempt           Int                      @default(0)
+  nextCheckAt            DateTime?
+  lastCheckedAt          DateTime?
+  proofDeadline          DateTime?
+  proofType              BinancePaymentProofType?
+  proofTransactionId     String?                  @unique
+  proofSubmittedAt       DateTime?
+  proofImage             PaymentProofImage?
+  reviewReason           String?
+  reviewedById           String?
+  reviewedAt             DateTime?
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+
+  @@index([status, nextCheckAt])
+  @@index([status, expiresAt])
+  @@index([status, proofDeadline])
+  @@index([userId, createdAt])
+  @@index([expectedAmountMills, updatedAt])
+}
+
+// A customer's payment screenshot. The hash stops one image being used for two orders.
+model PaymentProofImage {
+  paymentId String         @id
+  payment   BinancePayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  mimeType  String
+  sha256    String         @unique
+  bytes     Bytes
+  createdAt DateTime       @default(now())
+}
+
+// Operator alerts waiting to be sent to Telegram. Rows are written after the change they
+// describe has committed, and a background sender delivers them with retries.
+model NotificationOutbox {
+  id            String             @id @default(cuid())
+  kind          String
+  // The Telegram chat this copy goes to; one row per configured chat, so each retries on its own.
+  // Null on rows queued before multiple chats: they go to the first configured chat.
+  chatId        String?
+  text          String
+  status        NotificationStatus @default(PENDING)
+  attempts      Int                @default(0)
+  nextAttemptAt DateTime           @default(now())
+  lastError     String?
+  sentAt        DateTime?
+  createdAt     DateTime           @default(now())
+
+  @@index([status, nextAttemptAt])
+  @@index([createdAt])
+}

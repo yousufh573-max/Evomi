@@ -1,0 +1,117 @@
+/* Provider review: the write queue and the inline decision form. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-s-2);
+}
+
+.banners {
+  display: grid;
+  gap: var(--op-s-2);
+  padding: var(--op-s-3) var(--op-s-4) 0;
+}
+
+.loading {
+  display: grid;
+  gap: var(--op-s-2);
+  padding: var(--op-s-4);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The customer's email opens them in the inspector. */
+.person {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--op-brand);
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  transition-property: color, text-decoration-color;
+  transition-duration: var(--op-fast);
+}
+
+.person:hover {
+  color: var(--op-brand-strong);
+  text-decoration-color: currentColor;
+}
+
+.person:focus-visible {
+  outline: 2px solid var(--op-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.evidenceCell {
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.evidence {
+  display: grid;
+  gap: 4px;
+}
+
+.balances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--op-s-3);
+  margin: 0;
+}
+
+.balances div {
+  display: grid;
+}
+
+.balances dt {
+  color: var(--op-ink-3);
+  font-size: var(--op-t-xs);
+  font-weight: 600;
+}
+
+.balances dd {
+  margin: 0;
+  color: var(--op-ink);
+  font-family: var(--op-mono);
+  font-size: var(--op-t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.match {
+  color: var(--op-ink);
+  font-weight: 600;
+}
+
+.decisionCell {
+  min-width: 260px;
+}
+
+.decision {
+  display: grid;
+  gap: var(--op-s-2);
+}
+
+.note {
+  min-height: 72px;
+  font-size: var(--op-t-sm);
+}
+
+@media (max-width: 720px) {
+  .evidenceCell,
+  .decisionCell {
+    min-width: 0;
+    max-width: none;
+  }
+}

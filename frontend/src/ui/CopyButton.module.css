@@ -1,0 +1,21 @@
+.icons {
+  position: relative;
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+}
+
+.icons svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  transition-property: opacity, scale, filter;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hidden {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+}
