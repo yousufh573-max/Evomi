@@ -36,5 +36,12 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "typescript": "^5.9.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "body-parser": "^2.4.0",
+      "effect": "^3.22.1",
+      "deepmerge-ts": "^8.0.0"
+    }
   }
 }
