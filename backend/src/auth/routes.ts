@@ -88,14 +88,23 @@ export function createAuthRoutes(deps: AppDeps, maintenance: MaintenanceGuard) {
       throw new HttpError(400, "WRONG_PASSWORD", "Your current password is incorrect.");
     }
     const passwordHash = await hashPassword(newPassword);
-    const updated = await db.$transaction(async (tx) => {
-      const changed = await tx.user.update({ where: { id: user.id }, data: { passwordHash, tokenVersion: { increment: 1 } } });
+    // Saved only if the password and sessions are still the ones checked above, so two changes at once, or a change
+    // racing an admin reset or "sign out everywhere", cannot silently overwrite each other.
+    const tokenVersion = await db.$transaction(async (tx) => {
+      const changed = await tx.user.updateMany({
+        where: { id: user.id, passwordHash: user.passwordHash, tokenVersion: user.tokenVersion },
+        data: { passwordHash, tokenVersion: { increment: 1 } },
+      });
+      if (changed.count !== 1) return null;
       await tx.session.deleteMany({ where: { userId: user.id } });
       await tx.auditLog.create({ data: { userId: user.id, action: "USER_PASSWORD_CHANGED", metadata: {} } });
-      return changed;
+      return user.tokenVersion + 1;
     });
+    if (tokenVersion === null) {
+      throw new HttpError(409, "PASSWORD_CHANGED_ELSEWHERE", "Your password or sign-in changed while this was being saved. Sign in again and retry.");
+    }
     await clearLoginFailures(deps, key);
-    await createSession(deps, user.id, response, updated.tokenVersion);
+    await createSession(deps, user.id, response, tokenVersion);
     response.json({ success: true });
   });
 
