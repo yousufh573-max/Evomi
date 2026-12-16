@@ -13,8 +13,8 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background: var(--op-ground, #f5f8f4);
-  color: var(--op-ink-2, #33423b);
+  background: var(--op-ground, #0a1310);
+  color: var(--op-ink-2, #c8d6cf);
   font-family: var(--font-sans), system-ui, sans-serif;
   line-height: 1.5;
 }

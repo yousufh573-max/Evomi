@@ -764,8 +764,8 @@
   height: 40px;
   margin-bottom: var(--op-s-2);
   border-radius: var(--op-r-control);
-  background: var(--op-mint-pale);
-  color: var(--op-brand-strong);
+  background: var(--op-chip);
+  color: var(--op-brand-ink-strong);
 }
 
 .featureTitle {

@@ -8,6 +8,7 @@ import { proxyProtocolsText, publicBrand } from '@/lib/brand';
 import { SessionProvider } from '@/lib/session';
 import { ConfirmProvider } from '@/ui/Confirm';
 import { Toaster } from '@/ui/Toaster';
+import { Snow } from '@/ui/Snow';
 
 const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-mono' });
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <ConfirmProvider>
             <PrivacyMask>{children}</PrivacyMask>
             <Toaster />
+            <Snow />
           </ConfirmProvider>
         </SessionProvider>
         <ClarityTag nonce={nonce} />

@@ -2,23 +2,28 @@
    older global stylesheet while pages move over. Brand colours are overridden at runtime by the root layout. */
 
 :root {
+  color-scheme: dark;
   /* Brand (overridden from NEXT_PUBLIC_BRAND_* in app/layout.tsx) */
   --op-brand: #19754e;
   --op-brand-strong: #115e3e;
   --op-mint: #70e4b8;
   --op-mint-pale: #cdf6e4;
   --op-forest: #0e3626;
+  /* Dark site: brand green as text and as a soft chip, readable on the dark ground. */
+  --op-brand-ink: var(--op-mint);
+  --op-brand-ink-strong: color-mix(in srgb, var(--op-mint) 72%, white);
+  --op-chip: color-mix(in srgb, var(--op-mint) 15%, var(--op-panel));
 
   /* Work area */
-  --op-ground: #f3f6f2;
-  --op-panel: #ffffff;
-  --op-sunken: #eaf0eb;
-  --op-line: #e1e8e2;
-  --op-line-strong: #c2ccc4;
-  --op-ink: #12201a;
-  --op-ink-2: #33423b;
-  --op-ink-3: #56655d;
-  --op-ink-4: #627069;
+  --op-ground: #0a1310;
+  --op-panel: #101c17;
+  --op-sunken: #16251f;
+  --op-line: #1f312a;
+  --op-line-strong: #33493f;
+  --op-ink: #eef6f2;
+  --op-ink-2: #c8d6cf;
+  --op-ink-3: #9cb0a6;
+  --op-ink-4: #8a9d94;
 
   /* Rail (dark forest) */
   --op-rail: var(--op-forest);
@@ -29,15 +34,15 @@
   --op-rail-active: color-mix(in srgb, var(--op-mint) 18%, transparent);
 
   /* States: text colour on its own tint */
-  --op-ok: #1c6a4e;
-  --op-ok-tint: #e2f2e9;
-  --op-warn: #8a5800;
-  --op-warn-tint: #fbefd4;
-  --op-bad: #b3261e;
-  --op-bad-strong: #8f1d17;
-  --op-bad-tint: #fdeae7;
-  --op-info: #20577c;
-  --op-info-tint: #e5eff6;
+  --op-ok: #74dcaf;
+  --op-ok-tint: #12352a;
+  --op-warn: #f2c768;
+  --op-warn-tint: #382b0d;
+  --op-bad: #ff8f84;
+  --op-bad-strong: #ffb4a8;
+  --op-bad-tint: #3b1714;
+  --op-info: #8fc5ec;
+  --op-info-tint: #132a3a;
   /* On the dark forest: line text, the amber "waiting" count, and the toast error icon. */
   --op-line-ink: #f1f9f5;
   --op-rail-amber: #f2c768;
@@ -81,7 +86,7 @@
   /* Elevation: only things that float get a shadow; panels use hairlines */
   /* Flat design: floating layers (menus, dialogs, toasts) get a hairline outline, never a drop shadow. */
   --op-float: 0 0 0 1px var(--op-line-strong);
-  --op-overlay: rgb(12 24 19 / 0.48);
+  --op-overlay: rgb(2 6 5 / 0.66);
 
   /* Motion */
   --op-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -120,7 +125,7 @@ body {
 }
 
 ::selection {
-  background: var(--op-mint-pale);
+  background: var(--op-chip);
   color: var(--op-ink);
 }
 
@@ -148,7 +153,7 @@ body {
 }
 
 .op-root :where(a) {
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }

@@ -57,13 +57,13 @@
 .skeleton {
   display: block;
   border-radius: 6px;
-  background: linear-gradient(90deg, var(--op-sunken) 0%, color-mix(in srgb, var(--op-sunken) 55%, white) 50%, var(--op-sunken) 100%);
+  background: linear-gradient(90deg, var(--op-sunken) 0%, var(--op-line-strong) 50%, var(--op-sunken) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s var(--op-ease) infinite;
 }
 
 .skeletonDark {
-  background: linear-gradient(90deg, var(--op-rail-raise) 0%, color-mix(in srgb, var(--op-rail-raise) 80%, white) 50%, var(--op-rail-raise) 100%);
+  background: linear-gradient(90deg, var(--op-rail-raise) 0%, color-mix(in srgb, var(--op-rail-raise) 80%, var(--op-mint)) 50%, var(--op-rail-raise) 100%);
   background-size: 200% 100%;
 }
 

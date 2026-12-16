@@ -67,7 +67,7 @@
 }
 
 .changed .partLabel {
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   font-weight: 700;
 }
 
@@ -152,7 +152,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -162,7 +162,7 @@
 }
 
 .inlineAction:hover {
-  color: var(--op-brand-strong);
+  color: var(--op-brand-ink-strong);
 }
 
 .aside {
@@ -574,8 +574,8 @@
 }
 
 .stateReady {
-  background: var(--op-mint-pale);
-  color: var(--op-brand-strong);
+  background: var(--op-chip);
+  color: var(--op-brand-ink-strong);
 }
 
 .stateNot {

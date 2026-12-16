@@ -152,7 +152,7 @@
 }
 
 .footerList a:hover {
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   text-decoration: underline;
 }
 

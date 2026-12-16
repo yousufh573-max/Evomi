@@ -122,7 +122,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   font-weight: 600;
   text-align: left;
   overflow-wrap: anywhere;
@@ -142,7 +142,7 @@
 }
 
 .person:hover {
-  color: var(--op-brand-strong);
+  color: var(--op-brand-ink-strong);
   text-decoration-color: currentColor;
 }
 

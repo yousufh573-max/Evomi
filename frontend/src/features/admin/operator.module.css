@@ -130,7 +130,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   font-size: var(--op-t-xs);
   font-weight: 600;
   cursor: pointer;
