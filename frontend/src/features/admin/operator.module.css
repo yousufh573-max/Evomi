@@ -189,7 +189,7 @@
   display: grid;
   place-items: center;
   padding: var(--op-s-6) var(--op-s-4);
-  background: var(--op-forest);
+  background: var(--op-deep);
 }
 
 .signInCard {

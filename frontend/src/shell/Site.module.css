@@ -3,14 +3,17 @@
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  background: var(--op-ground);
+  background: transparent;
 }
 
 .header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--op-forest);
+  background: rgb(10 17 32 / 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
   color: var(--op-rail-ink);
 }
 

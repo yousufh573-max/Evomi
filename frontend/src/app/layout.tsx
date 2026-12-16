@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: publicBrand.colors.dark,
+  themeColor: '#0f1c34',
 };
 
 // Deployment colours from NEXT_PUBLIC_BRAND_* (validated in lib/brand.ts) override the default tokens.

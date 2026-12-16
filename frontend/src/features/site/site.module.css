@@ -6,7 +6,7 @@
 
 .lead {
   padding: var(--op-s-16) 0 var(--op-s-20);
-  background: var(--op-forest);
+  background: transparent;
   color: var(--op-rail-ink);
 }
 
@@ -57,11 +57,11 @@
   padding: var(--op-s-6);
   border: 1px solid color-mix(in srgb, var(--op-mint) 22%, transparent);
   border-radius: var(--op-r-feature);
-  background: color-mix(in srgb, black 18%, var(--op-forest));
+  background: color-mix(in srgb, var(--op-deep) 78%, transparent);
 }
 
 .heroPanel .exampleLine {
-  background: color-mix(in srgb, black 28%, var(--op-forest));
+  background: var(--op-deep);
 }
 
 /* Order strip */
@@ -127,7 +127,7 @@
 }
 
 .stripDark .stepValue input {
-  background: var(--op-forest);
+  background: var(--op-deep);
   color: #fff;
 }
 
@@ -293,7 +293,7 @@
   padding: var(--op-s-4);
   list-style: none;
   border-radius: 12px;
-  background: color-mix(in srgb, black 22%, var(--op-forest));
+  background: var(--op-deep);
 }
 
 .examplePart {
@@ -352,7 +352,7 @@
 }
 
 .bandMuted {
-  background: var(--op-ground);
+  background: rgb(255 255 255 / 0.025);
 }
 
 .bandTop {
@@ -532,7 +532,7 @@
 
 .close {
   padding: var(--op-s-16) 0;
-  background: var(--op-forest);
+  background: transparent;
 }
 
 .closeCopy {

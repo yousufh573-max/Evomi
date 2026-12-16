@@ -11,7 +11,7 @@
   gap: var(--op-s-2);
   padding: var(--op-s-6) var(--op-s-8) var(--op-s-8);
   border-radius: var(--op-r-panel);
-  background: #1a4b37;
+  background: var(--op-rail-raise);
   color: var(--op-rail-ink);
 }
 

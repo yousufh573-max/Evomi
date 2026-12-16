@@ -23,7 +23,7 @@
   gap: var(--op-s-3);
   padding: var(--op-s-3) var(--op-s-3) var(--op-s-3) var(--op-s-4);
   border-radius: var(--op-r-panel);
-  background: var(--op-forest);
+  background: var(--op-deep);
   color: var(--op-rail-ink);
   font-family: var(--op-sans);
   font-size: var(--op-t-sm);

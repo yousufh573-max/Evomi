@@ -84,7 +84,7 @@
   display: block;
   padding: var(--op-s-3);
   border-radius: var(--op-r-control);
-  background: var(--op-forest);
+  background: var(--op-deep);
   color: var(--op-line-ink);
   overflow-x: auto;
 }
@@ -283,7 +283,7 @@
   gap: var(--op-s-3);
   padding: var(--op-s-6);
   border-radius: var(--op-r-panel);
-  background: #1a4b37;
+  background: var(--op-rail-raise);
   color: var(--op-rail-ink);
 }
 
@@ -361,7 +361,7 @@
   gap: var(--op-s-2) var(--op-s-4);
   padding: var(--op-s-2) var(--op-s-2) var(--op-s-2) var(--op-s-4);
   border-radius: var(--op-r-panel);
-  background: #1a4b37;
+  background: var(--op-rail-raise);
   color: var(--op-rail-ink);
   font-size: var(--op-t-md);
 }
