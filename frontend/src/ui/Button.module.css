@@ -95,7 +95,7 @@
   color: var(--op-forest);
 }
 .mint:hover:not(:disabled) {
-  background: var(--op-mint-pale);
+  background: var(--op-chip);
 }
 
 .block {

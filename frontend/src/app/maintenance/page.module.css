@@ -4,7 +4,7 @@
   display: grid;
   align-items: center;
   padding: var(--op-s-10) var(--op-s-4);
-  background: var(--op-forest);
+  background: var(--op-deep);
   color: var(--op-rail-ink);
 }
 

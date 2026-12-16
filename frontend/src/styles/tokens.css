@@ -2,42 +2,50 @@
    older global stylesheet while pages move over. Brand colours are overridden at runtime by the root layout. */
 
 :root {
+  color-scheme: dark;
   /* Brand (overridden from NEXT_PUBLIC_BRAND_* in app/layout.tsx) */
   --op-brand: #19754e;
   --op-brand-strong: #115e3e;
   --op-mint: #70e4b8;
   --op-mint-pale: #cdf6e4;
   --op-forest: #0e3626;
+  /* Dark site: brand green as text and as a soft chip, readable on the dark ground. */
+  --op-brand-ink: var(--op-mint);
+  --op-brand-ink-strong: color-mix(in srgb, var(--op-mint) 72%, white);
+  --op-chip: color-mix(in srgb, var(--op-mint) 15%, #111b2f);
+  /* Navy night backdrop behind every page (the snow falls over it), and a solid deep navy for dark inserts. */
+  --op-deep: #0a1324;
+  --op-backdrop: radial-gradient(1100px 680px at 12% 18%, rgb(40 76 130 / 0.55), transparent 70%), radial-gradient(900px 600px at 88% 85%, rgb(22 44 84 / 0.35), transparent 70%), linear-gradient(100deg, #16294a 0%, #0f1c34 45%, #0a101c 100%);
 
   /* Work area */
-  --op-ground: #f3f6f2;
-  --op-panel: #ffffff;
-  --op-sunken: #eaf0eb;
-  --op-line: #e1e8e2;
-  --op-line-strong: #c2ccc4;
-  --op-ink: #12201a;
-  --op-ink-2: #33423b;
-  --op-ink-3: #56655d;
-  --op-ink-4: #627069;
+  --op-ground: #0b1322;
+  --op-panel: #111b2f;
+  --op-sunken: #17233b;
+  --op-line: #1f2c47;
+  --op-line-strong: #33436a;
+  --op-ink: #eef2f9;
+  --op-ink-2: #c6cfde;
+  --op-ink-3: #9eabc1;
+  --op-ink-4: #8c9ab2;
 
   /* Rail (dark forest) */
-  --op-rail: var(--op-forest);
+  --op-rail: #0c1528;
   /* Lifted toward the accent rather than white, so raised forest stays green instead of turning grey. */
-  --op-rail-raise: color-mix(in srgb, var(--op-forest) 88%, var(--op-mint));
-  --op-rail-ink: #e7f4ee;
-  --op-rail-ink-2: #add1c1;
+  --op-rail-raise: color-mix(in srgb, var(--op-rail) 86%, #7d9bd0);
+  --op-rail-ink: #e8eef8;
+  --op-rail-ink-2: #a9b8d2;
   --op-rail-active: color-mix(in srgb, var(--op-mint) 18%, transparent);
 
   /* States: text colour on its own tint */
-  --op-ok: #1c6a4e;
-  --op-ok-tint: #e2f2e9;
-  --op-warn: #8a5800;
-  --op-warn-tint: #fbefd4;
-  --op-bad: #b3261e;
-  --op-bad-strong: #8f1d17;
-  --op-bad-tint: #fdeae7;
-  --op-info: #20577c;
-  --op-info-tint: #e5eff6;
+  --op-ok: #74dcaf;
+  --op-ok-tint: #123329;
+  --op-warn: #f2c768;
+  --op-warn-tint: #382b0d;
+  --op-bad: #ff8f84;
+  --op-bad-strong: #ffb4a8;
+  --op-bad-tint: #3b1714;
+  --op-info: #8fc5ec;
+  --op-info-tint: #132a3a;
   /* On the dark forest: line text, the amber "waiting" count, and the toast error icon. */
   --op-line-ink: #f1f9f5;
   --op-rail-amber: #f2c768;
@@ -81,7 +89,7 @@
   /* Elevation: only things that float get a shadow; panels use hairlines */
   /* Flat design: floating layers (menus, dialogs, toasts) get a hairline outline, never a drop shadow. */
   --op-float: 0 0 0 1px var(--op-line-strong);
-  --op-overlay: rgb(12 24 19 / 0.48);
+  --op-overlay: rgb(2 6 5 / 0.66);
 
   /* Motion */
   --op-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -120,7 +128,7 @@ body {
 }
 
 ::selection {
-  background: var(--op-mint-pale);
+  background: var(--op-chip);
   color: var(--op-ink);
 }
 
@@ -130,7 +138,7 @@ body {
   font-size: var(--op-t-md);
   line-height: 1.5;
   color: var(--op-ink-2);
-  background: var(--op-ground);
+  background: transparent;
   caret-color: var(--op-brand);
   scrollbar-color: var(--op-line-strong) transparent;
 }
@@ -148,7 +156,7 @@ body {
 }
 
 .op-root :where(a) {
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }

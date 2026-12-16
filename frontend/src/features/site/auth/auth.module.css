@@ -4,7 +4,7 @@
   display: grid;
   place-items: center;
   padding: var(--op-s-10) var(--op-s-4);
-  background: var(--op-forest);
+  background: transparent;
 }
 
 .column {
@@ -228,7 +228,7 @@
 .card input:not([type='checkbox']):not([type='radio']):focus-visible {
   border-color: transparent;
   box-shadow: none;
-  background: color-mix(in srgb, var(--op-mint-pale) 75%, var(--op-panel));
+  background: var(--op-chip);
 }
 
 .card input:not([type='checkbox']):not([type='radio'])[aria-invalid='true'] {

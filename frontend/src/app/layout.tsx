@@ -8,6 +8,8 @@ import { proxyProtocolsText, publicBrand } from '@/lib/brand';
 import { SessionProvider } from '@/lib/session';
 import { ConfirmProvider } from '@/ui/Confirm';
 import { Toaster } from '@/ui/Toaster';
+import { Snow } from '@/ui/Snow';
+import { WinterPromo } from '@/ui/WinterPromo';
 
 const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-mono' });
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: publicBrand.colors.dark,
+  themeColor: '#0f1c34',
 };
 
 // Deployment colours from NEXT_PUBLIC_BRAND_* (validated in lib/brand.ts) override the default tokens.
@@ -44,6 +46,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <ConfirmProvider>
             <PrivacyMask>{children}</PrivacyMask>
             <Toaster />
+            <Snow />
+            <WinterPromo />
           </ConfirmProvider>
         </SessionProvider>
         <ClarityTag nonce={nonce} />

@@ -11,7 +11,7 @@
   gap: var(--op-s-2);
   padding: var(--op-s-6) var(--op-s-8) var(--op-s-8);
   border-radius: var(--op-r-panel);
-  background: #1a4b37;
+  background: var(--op-rail-raise);
   color: var(--op-rail-ink);
 }
 
@@ -54,7 +54,7 @@
   gap: var(--op-s-3) var(--op-s-6);
   padding: var(--op-s-5) var(--op-s-6);
   border-radius: var(--op-r-panel);
-  background: var(--op-mint-pale);
+  background: var(--op-chip);
 }
 
 .help strong {
@@ -83,11 +83,11 @@
 }
 
 .payCard {
-  background: color-mix(in srgb, var(--op-mint-pale) 45%, var(--op-panel));
+  background: var(--op-chip);
 }
 
 .eyebrow {
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   font-size: var(--op-t-sm);
   font-weight: 700;
 }
@@ -153,8 +153,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--op-mint-pale);
-  color: var(--op-brand-strong);
+  background: var(--op-chip);
+  color: var(--op-brand-ink-strong);
 }
 
 .addedTitle {
@@ -464,7 +464,7 @@
 .spin {
   flex: none;
   margin-top: 2px;
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   animation: spin 900ms linear infinite;
 }
 

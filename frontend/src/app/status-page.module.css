@@ -30,7 +30,7 @@
 }
 
 .code {
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   font-family: var(--op-mono);
   font-size: clamp(3rem, 10vw, 4.5rem);
   font-weight: 500;

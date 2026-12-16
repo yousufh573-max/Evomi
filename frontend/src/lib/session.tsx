@@ -6,6 +6,7 @@ import { api } from './api';
 import { isAbort } from './http';
 import { getBrowserTimezone } from './browserContext';
 import type { User } from './types';
+import { markJustSignedIn } from './promoFlag';
 
 export type SessionStatus = 'checking' | 'signed-in' | 'signed-out';
 
@@ -50,6 +51,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const { user: signedIn } = await api.auth.login({ email, password, turnstileToken, timezone: getBrowserTimezone() });
     setUser(signedIn);
     setStatus('signed-in');
+    markJustSignedIn();
     return signedIn;
   }, []);
 
@@ -57,6 +59,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const { user: created } = await api.auth.register({ fullName, email, password, turnstileToken, timezone: getBrowserTimezone() });
     setUser(created);
     setStatus('signed-in');
+    markJustSignedIn();
     return created;
   }, []);
 

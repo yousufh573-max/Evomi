@@ -120,7 +120,7 @@
 }
 
 .section li::marker {
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
 }
 
 .section strong {

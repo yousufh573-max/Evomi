@@ -1,0 +1,178 @@
+/* Winter sale popup: the banner design, centred over a dimmed page. */
+.dialog {
+  width: min(960px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: #eef2f9;
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: rgb(2 6 14 / 0.7);
+}
+
+.dialog[open] {
+  animation: rise 220ms var(--op-ease) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] { animation: none; }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  gap: 32px;
+  padding: 44px 48px;
+  border-radius: 24px;
+  border: 1px solid rgb(125 155 208 / 0.28);
+  background-color: #0a101c;
+  background-image: radial-gradient(620px 440px at 12% 18%, rgb(40 76 130 / 0.6), transparent 70%), linear-gradient(100deg, #16294a 0%, #0f1c34 50%, #0a101c 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.06);
+  color: #c6cfde;
+  cursor: pointer;
+}
+
+.close:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+
+.main {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgb(112 228 184 / 0.35);
+  background: rgb(112 228 184 / 0.14);
+  color: #a8f0d4;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  color: #eef2f9;
+  font-size: 44px;
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 460px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #c6cfde;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 12px;
+  background: #70e4b8;
+  color: #0e3626;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cta:hover { background: #8aeac5; }
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1.5px dashed rgb(238 242 249 / 0.45);
+  background: transparent;
+  color: #eef2f9;
+  cursor: pointer;
+  font: inherit;
+}
+
+.code:hover { border-color: #70e4b8; }
+
+.codeLabel { font-size: 14px; color: #9eabc1; }
+
+.codeValue {
+  font-family: var(--op-mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.ends { margin: 0; font-size: 14px; color: #9eabc1; }
+
+.offer {
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 28px 16px;
+  border-radius: 20px;
+  border: 1px solid rgb(125 155 208 / 0.28);
+  background: rgb(17 27 47 / 0.72);
+}
+
+.flake { color: #a8f0d4; margin-bottom: 8px; }
+.save { font-size: 18px; font-weight: 600; color: #c6cfde; }
+.percent { font-size: 104px; line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; color: #70e4b8; }
+.per { font-size: 24px; font-weight: 700; }
+.list { margin-top: 10px; font-size: 14px; color: #9eabc1; }
+
+@media (max-width: 760px) {
+  .card { flex-direction: column-reverse; gap: 20px; padding: 56px 22px 24px; }
+  .offer { flex: none; flex-direction: row; flex-wrap: wrap; gap: 4px 10px; padding: 16px; }
+  .flake, .list { display: none; }
+  .percent { font-size: 56px; }
+  .per, .save { font-size: 18px; }
+  .title { font-size: 30px; }
+  .lede { font-size: 16px; }
+  .cta, .code { flex: 1 1 auto; justify-content: center; }
+}

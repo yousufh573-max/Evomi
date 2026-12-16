@@ -112,7 +112,7 @@
   min-height: 40px;
   display: flex;
   align-items: center;
-  color: var(--op-brand);
+  color: var(--op-brand-ink);
   font-weight: 600;
   cursor: pointer;
 }
