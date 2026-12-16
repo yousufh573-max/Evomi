@@ -162,6 +162,27 @@ test("a customer changes their password with the current one and stays signed in
   assert.ok(db.rows("auditLog").some((row) => row.action === "USER_PASSWORD_CHANGED"));
 });
 
+test("two password changes at once: exactly one is saved, the other is refused", async () => {
+  const context = await setup();
+  const { app, db } = context;
+  const user = seedUser(db, { email: "buyer@example.com" });
+  const first = seedSession(context, String(user.id), "tab-one");
+  const second = seedSession(context, String(user.id), "tab-two");
+  const results = await Promise.all([
+    app.post("/api/auth/password", { cookie: first, body: { currentPassword: testPassword, newPassword: "first new password" } }),
+    app.post("/api/auth/password", { cookie: second, body: { currentPassword: testPassword, newPassword: "second new password" } }),
+  ]);
+  const saved = results.filter((r) => r.status === 200);
+  assert.equal(saved.length, 1);
+  const refused = results.find((r) => r.status !== 200)!;
+  assert.ok([401, 409].includes(refused.status), `unexpected ${refused.status}`);
+  const winner = results[0].status === 200 ? "first new password" : "second new password";
+  const loser = winner === "first new password" ? "second new password" : "first new password";
+  assert.equal((await app.post("/api/auth/login", { body: { email: "buyer@example.com", password: winner } })).status, 200);
+  assert.equal((await app.post("/api/auth/login", { body: { email: "buyer@example.com", password: loser } })).status, 401);
+  assert.equal(db.rows("auditLog").filter((row) => row.action === "USER_PASSWORD_CHANGED").length, 1);
+});
+
 test("administrators cannot change their password from the browser", async () => {
   const context = await setup();
   const admin = seedUser(context.db, { email: "admin@example.com", role: "ADMIN" });
