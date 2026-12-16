@@ -5,9 +5,9 @@
   margin: 0;
   padding: var(--op-s-2) var(--op-s-4);
   list-style: none;
-  border: 1px solid var(--op-line);
+  border: 1px solid var(--op-line-strong);
   border-radius: var(--op-r-control);
-  background: #fff;
+  background: #1c2840;
 }
 
 .part {
@@ -23,14 +23,14 @@
 /* A hairline between rows; the separators shown in the one-line form are not needed when stacked. */
 .part + .part,
 .joiner + .part {
-  border-top: 1px solid var(--op-line);
+  border-top: 1px solid var(--op-line-strong);
 }
 
 .partValue {
   order: 2;
   font-family: var(--op-mono);
   font-size: var(--op-t-sm);
-  color: #000;
+  color: var(--op-ink);
   overflow-wrap: anywhere;
 }
 
@@ -38,7 +38,7 @@
   order: 1;
   font-size: var(--op-t-sm);
   font-weight: 600;
-  color: #000;
+  color: var(--op-ink-2);
 }
 
 /* A light square copy button at the end of each row. */
